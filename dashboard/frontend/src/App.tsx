@@ -4,6 +4,7 @@ import {
   getCurriculum,
   getHealth,
   getProgress,
+  getRunComparison,
   getRunnerJob,
   getTelemetryRuns,
   subscribeJobStream,
@@ -16,6 +17,7 @@ import type {
   CurriculumResponse,
   HealthResponse,
   ProgressResponse,
+  RunCompareResponse,
   RunnerJobStatus,
   RunnerSuite,
   RunnerTarget,
@@ -27,6 +29,9 @@ export function App() {
   const [healthError, setHealthError] = useState<string | null>(null);
   const [curriculum, setCurriculum] = useState<CurriculumResponse | null>(null);
   const [telemetry, setTelemetry] = useState<TelemetryRunsResponse | null>(null);
+  const [comparison, setComparison] = useState<RunCompareResponse | null>(null);
+  const [baseRunId, setBaseRunId] = useState('');
+  const [targetRunId, setTargetRunId] = useState('');
   const [progress, setProgress] = useState<ProgressResponse | null>(null);
 
   const [suite, setSuite] = useState<RunnerSuite>('baseline');
@@ -35,6 +40,15 @@ export function App() {
   const [isRunning, setIsRunning] = useState(false);
 
   const cleanupStreamRef = useRef<(() => void) | null>(null);
+
+  const loadComparison = useCallback(async (base?: string, target?: string) => {
+    try {
+      const cmp = await getRunComparison(base || undefined, target || undefined);
+      setComparison(cmp);
+    } catch {
+      // Ignore comparison errors if selected run IDs do not exist yet.
+    }
+  }, []);
 
   const loadAll = useCallback(async () => {
     try {
@@ -45,15 +59,17 @@ export function App() {
       setHealthError(err instanceof Error ? err.message : 'Health check failed');
     }
 
-    const [currRes, telRes, progRes] = await Promise.allSettled([
+    const [currRes, telRes, progRes, cmpRes] = await Promise.allSettled([
       getCurriculum('all'),
       getTelemetryRuns(20),
       getProgress(),
+      getRunComparison(baseRunId || undefined, targetRunId || undefined),
     ]);
     if (currRes.status === 'fulfilled') setCurriculum(currRes.value);
     if (telRes.status === 'fulfilled') setTelemetry(telRes.value);
     if (progRes.status === 'fulfilled') setProgress(progRes.value);
-  }, []);
+    if (cmpRes.status === 'fulfilled') setComparison(cmpRes.value);
+  }, [baseRunId, targetRunId]);
 
   useEffect(() => {
     void loadAll();
@@ -72,6 +88,15 @@ export function App() {
       cleanupStreamRef.current?.();
     };
   }, [loadAll]);
+
+  const handleCompareChange = useCallback(
+    (nextBase: string, nextTarget: string) => {
+      setBaseRunId(nextBase);
+      setTargetRunId(nextTarget);
+      void loadComparison(nextBase, nextTarget);
+    },
+    [loadComparison],
+  );
 
   const handleExecute = useCallback(
     async (target: RunnerTarget) => {
@@ -126,6 +151,10 @@ export function App() {
 
         <TelemetryHub
           telemetry={telemetry}
+          comparison={comparison}
+          baseRunId={baseRunId}
+          targetRunId={targetRunId}
+          onCompareChange={handleCompareChange}
           suite={suite}
           onSuiteChange={setSuite}
           activeJob={activeJob}

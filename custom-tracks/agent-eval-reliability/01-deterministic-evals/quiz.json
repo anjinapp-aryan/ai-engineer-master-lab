@@ -1,0 +1,78 @@
+{
+  "lesson": "01-deterministic-evals",
+  "title": "Deterministic Agent Evals & Regression Gates",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why should an agent evaluation pipeline include deterministic checks before calling an LLM judge?",
+      "options": [
+        "Deterministic checks verify exact schemas and invariants cheaply and reproducibly",
+        "LLM judges cannot evaluate JSON payloads or text formatting under any prompt",
+        "Deterministic assertions automatically eliminate all prompt injection risks",
+        "Golden fixtures remove the need for integration tests in staging environments"
+      ],
+      "correct": 0,
+      "explanation": "Deterministic matchers catch structural regressions with zero variance and negligible cost before invoking slower LLM-as-judge evaluators."
+    },
+    {
+      "stage": "check",
+      "question": "What advantage does a json_subset matcher provide over raw string equality for tool-call validation?",
+      "options": [
+        "It forces every response to match exact whitespace and key ordering",
+        "It asserts required fields while tolerating extra metadata like trace IDs",
+        "It converts invalid JSON strings into valid Python dictionaries",
+        "It skips type checks when expected keys are missing from the output"
+      ],
+      "correct": 1,
+      "explanation": "Checking required subset keys prevents brittle test failures when responses include benign runtime fields like timestamps or trace IDs."
+    },
+    {
+      "stage": "check",
+      "question": "Why track both prompt_tokens and completion_tokens separately in evaluation telemetry?",
+      "options": [
+        "Completion tokens are always billed at the exact same rate as prompt tokens",
+        "Input and output tokens typically carry different per-1k pricing and latency impacts",
+        "Prompt tokens only reflect network headers rather than model context length",
+        "Completion tokens are excluded from total context window limits"
+      ],
+      "correct": 1,
+      "explanation": "Most model providers price output tokens higher than input tokens, and generation length strongly drives end-to-end latency."
+    },
+    {
+      "stage": "check",
+      "question": "What happens when an evaluation gate enforces min_pass_rate = 100.0 on a golden fixture suite?",
+      "options": [
+        "Any single failing golden case causes the gate to return a non-zero exit code",
+        "Failing cases are automatically retried until the pass rate reaches 100%",
+        "The gate logs warnings while always returning exit code 0 to CI",
+        "Only regex matchers are evaluated while json_subset checks are skipped"
+      ],
+      "correct": 0,
+      "explanation": "A strict regression gate fails the build whenever the observed pass rate drops below the configured threshold."
+    },
+    {
+      "stage": "post",
+      "question": "Which percentile metric best exposes tail-latency regressions across agent evaluation runs?",
+      "options": [
+        "Minimum single-case latency across the suite",
+        "Mean latency averaged over cached fixtures",
+        "p95 latency across evaluated requests",
+        "Total file size of the JSON output report"
+      ],
+      "correct": 2,
+      "explanation": "Mean and minimum latencies hide slow outliers; p95 surfaces tail regressions affecting the slowest 5% of requests."
+    },
+    {
+      "stage": "post",
+      "question": "How should eval telemetry reports integrate with CI and local benchmark manifests?",
+      "options": [
+        "Print unstructured console text only without persisting files",
+        "Emit versioned JSON reports with pass rate, token, cost, and latency fields",
+        "Overwrite the golden fixture file with actual outputs on every run",
+        "Store raw API credentials inside each evaluation summary file"
+      ],
+      "correct": 1,
+      "explanation": "Structured JSON reports allow downstream dashboards and run-diff tools to track regressions across commits cleanly."
+    }
+  ]
+}

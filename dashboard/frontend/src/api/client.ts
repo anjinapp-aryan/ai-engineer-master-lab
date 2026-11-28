@@ -2,6 +2,7 @@ import type {
   CurriculumResponse,
   HealthResponse,
   ProgressResponse,
+  RunCompareResponse,
   RunnerExecuteRequest,
   RunnerExecuteResponse,
   RunnerJobStatus,
@@ -27,6 +28,14 @@ export function getCurriculum(source: 'all' | 'phases' | 'custom-tracks' = 'all'
 
 export function getTelemetryRuns(limit = 20): Promise<TelemetryRunsResponse> {
   return fetchJson<TelemetryRunsResponse>(`/api/v1/telemetry/runs?limit=${limit}&include_latest_detail=true`);
+}
+
+export function getRunComparison(base?: string, target?: string): Promise<RunCompareResponse> {
+  const params = new URLSearchParams();
+  if (base) params.set('base', base);
+  if (target) params.set('target', target);
+  const qs = params.toString();
+  return fetchJson<RunCompareResponse>(`/api/v1/telemetry/runs/compare${qs ? `?${qs}` : ''}`);
 }
 
 export function getProgress(): Promise<ProgressResponse> {

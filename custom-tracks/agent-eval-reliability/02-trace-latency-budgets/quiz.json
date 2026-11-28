@@ -1,0 +1,78 @@
+{
+  "lesson": "02-trace-latency-budgets",
+  "title": "Trace Span & Latency Budget Enforcement",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why separate agent trace duration into llm_ms, tool_ms, and wait_ms spans?",
+      "options": [
+        "Separating span types pinpoints whether bottlenecks come from inference, tools, or queueing",
+        "LLM tokens are only charged during wait spans rather than inference spans",
+        "Tool calls automatically execute inside model weights without network I/O",
+        "Wait spans are excluded from end-to-end user-perceived response latency"
+      ],
+      "correct": 0,
+      "explanation": "Attribution across LLM, tool, and wait spans prevents optimizing prompts when tool APIs or queues dominate total latency."
+    },
+    {
+      "stage": "check",
+      "question": "What triggers a trace budget failure in aggregate_traces?",
+      "options": [
+        "Only when total_ms exceeds max_trace_ms AND cost exceeds max_trace_cost_usd together",
+        "When either total_ms exceeds max_trace_ms OR estimated_cost_usd exceeds max_trace_cost_usd",
+        "Whenever a trace contains at least one tool or wait span",
+        "Only when prompt_tokens equals completion_tokens"
+      ],
+      "correct": 1,
+      "explanation": "Both latency and cost ceilings are independent invariants; violating either marks within_budget as false."
+    },
+    {
+      "stage": "check",
+      "question": "Which percentiles give a balanced view of typical vs. tail trace latency?",
+      "options": [
+        "p0 and p10",
+        "p50 and p95",
+        "p10 and p25",
+        "Mean and mode only"
+      ],
+      "correct": 1,
+      "explanation": "p50 captures median user experience while p95 exposes tail slowdowns before timeouts occur."
+    },
+    {
+      "stage": "check",
+      "question": "If a multi-step agent makes three LLM calls per request, how should token spend be budgeted?",
+      "options": [
+        "Count only the final LLM response span",
+        "Sum prompt and completion tokens across all LLM spans sharing the trace_id",
+        "Divide total tokens by the number of tool calls",
+        "Ignore repeated system prompt tokens in subsequent turns"
+      ],
+      "correct": 1,
+      "explanation": "Every turn re-sends context and incurs charges, so trace-level cost must sum all spans sharing the trace_id."
+    },
+    {
+      "stage": "post",
+      "question": "Why store latency_p95_ms and estimated_cost_usd in run telemetry artifacts?",
+      "options": [
+        "To compare latency and cost regressions across commits via run diff endpoints",
+        "To bypass running unit tests during CI builds",
+        "To disable timeout enforcement on slow tool endpoints",
+        "To convert float latencies into integer token counts"
+      ],
+      "correct": 0,
+      "explanation": "Persisting latency and cost per run allows automated run-comparison endpoints to flag efficiency regressions early."
+    },
+    {
+      "stage": "post",
+      "question": "When tool_ms accounts for 75% of total_ms in a trace, what is the best next optimization?",
+      "options": [
+        "Switch the output JSON serializer to YAML",
+        "Cache, parallelize, or bound slow external tool calls rather than shrinking the prompt first",
+        "Increase max_trace_cost_usd without changing tool execution",
+        "Remove trace IDs from span payloads"
+      ],
+      "correct": 1,
+      "explanation": "Optimizing the dominant span category yields the largest end-to-end latency reduction."
+    }
+  ]
+}

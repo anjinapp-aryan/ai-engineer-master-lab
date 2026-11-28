@@ -10,6 +10,7 @@ from fastapi.responses import StreamingResponse
 
 from dashboard.backend.indexer import (
     REPO_ROOT,
+    compare_telemetry_runs,
     load_progress,
     load_telemetry_runs,
     scan_curriculum,
@@ -18,6 +19,7 @@ from dashboard.backend.runner import RunnerManager
 from dashboard.backend.schemas import (
     CurriculumResponse,
     ProgressResponse,
+    RunCompareResponse,
     RunnerExecuteRequest,
     RunnerExecuteResponse,
     RunnerJobStatus,
@@ -87,6 +89,22 @@ def get_telemetry_runs(
         limit=limit,
         include_latest_detail=include_latest_detail,
     )
+
+
+@app.get("/api/v1/telemetry/runs/compare", response_model=RunCompareResponse)
+def get_telemetry_runs_compare(
+    base: str | None = Query(default=None),
+    target: str | None = Query(default=None),
+) -> RunCompareResponse:
+    """Compare two telemetry runs (defaults to latest vs previous) and return metric deltas."""
+    try:
+        return compare_telemetry_runs(
+            repo_root=REPO_ROOT,
+            base_run_id=base,
+            target_run_id=target,
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 @app.get("/api/v1/progress", response_model=ProgressResponse)

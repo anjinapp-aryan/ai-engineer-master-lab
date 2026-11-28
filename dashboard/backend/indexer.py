@@ -21,8 +21,10 @@ from dashboard.backend.schemas import (
     PhaseSummary,
     ProgressLogEntry,
     ProgressResponse,
+    ProjectDelta,
     ProjectTelemetryCrossRef,
     RoadmapPhaseProgress,
+    RunCompareResponse,
     TelemetryRunDetail,
     TelemetryRunSummary,
     TelemetryRunsResponse,
@@ -327,6 +329,100 @@ def load_telemetry_runs(
         total_runs=len(summaries),
         runs=limited,
         latest_run=latest_detail,
+    )
+
+
+def _load_run_detail(runs_dir: Path, filename: str) -> TelemetryRunDetail | None:
+    path = runs_dir / filename
+    if not path.is_file():
+        return None
+    try:
+        return TelemetryRunDetail.model_validate(json.loads(path.read_text(encoding="utf-8")))
+    except (json.JSONDecodeError, ValueError):
+        return None
+
+
+def compare_telemetry_runs(
+    repo_root: Path = REPO_ROOT,
+    base_run_id: str | None = None,
+    target_run_id: str | None = None,
+) -> RunCompareResponse:
+    """Compare two telemetry runs (defaulting to latest vs previous) and compute deltas."""
+    runs_resp = load_telemetry_runs(repo_root=repo_root, limit=200, include_latest_detail=False)
+    runs = runs_resp.runs
+    if not runs:
+        return RunCompareResponse(has_comparison=False)
+
+    by_id = {item.run_id: item for item in runs}
+    if target_run_id is not None:
+        if target_run_id not in by_id:
+            raise KeyError(f"Unknown target run_id: {target_run_id}")
+        target_summary = by_id[target_run_id]
+    else:
+        target_summary = runs[0]
+
+    if base_run_id is not None:
+        if base_run_id not in by_id:
+            raise KeyError(f"Unknown base run_id: {base_run_id}")
+        base_summary = by_id[base_run_id]
+    else:
+        base_summary = runs[1] if len(runs) >= 2 else runs[0]
+
+    runs_dir = repo_root / "learning-artifacts" / "runs"
+    base_detail = _load_run_detail(runs_dir, base_summary.file)
+    target_detail = _load_run_detail(runs_dir, target_summary.file)
+
+    has_comparison = base_summary.run_id != target_summary.run_id
+    base_tests = int((base_detail.summary if base_detail else {}).get("tests_total", 0))
+    target_tests = int((target_detail.summary if target_detail else {}).get("tests_total", 0))
+
+    base_llm = base_detail.llm_telemetry if base_detail else None
+    target_llm = target_detail.llm_telemetry if target_detail else None
+    base_tokens = base_llm.total_tokens if base_llm else base_summary.total_tokens
+    target_tokens = target_llm.total_tokens if target_llm else target_summary.total_tokens
+    base_cost = base_llm.estimated_cost_usd if base_llm else base_summary.estimated_cost_usd
+    target_cost = target_llm.estimated_cost_usd if target_llm else target_summary.estimated_cost_usd
+    base_p95 = base_llm.latency_p95_ms if base_llm else base_summary.latency_p95_ms
+    target_p95 = target_llm.latency_p95_ms if target_llm else target_summary.latency_p95_ms
+    base_eval_pr = base_llm.eval_pass_rate if base_llm else (base_summary.eval_pass_rate or 0.0)
+    target_eval_pr = target_llm.eval_pass_rate if target_llm else (target_summary.eval_pass_rate or 0.0)
+
+    base_projs = {p.id: p for p in (base_detail.projects if base_detail else [])}
+    target_projs = {p.id: p for p in (target_detail.projects if target_detail else [])}
+    project_deltas: list[ProjectDelta] = []
+    for pid in sorted(set(base_projs) | set(target_projs)):
+        bp = base_projs.get(pid)
+        tp = target_projs.get(pid)
+        b_dur = bp.duration_ms if bp else 0
+        t_dur = tp.duration_ms if tp else 0
+        b_passed = sum(1 for s in bp.stages if s.status == "pass") if bp else 0
+        t_passed = sum(1 for s in tp.stages if s.status == "pass") if tp else 0
+        project_deltas.append(
+            ProjectDelta(
+                project_id=pid,
+                title=(tp or bp).title if (tp or bp) else pid,
+                base_status=bp.status if bp else None,
+                target_status=tp.status if tp else None,
+                base_duration_ms=b_dur,
+                target_duration_ms=t_dur,
+                duration_delta_ms=t_dur - b_dur,
+                stages_passed_delta=t_passed - b_passed,
+            )
+        )
+
+    return RunCompareResponse(
+        has_comparison=has_comparison,
+        base_run=base_summary,
+        target_run=target_summary,
+        duration_delta_ms=target_summary.total_duration_ms - base_summary.total_duration_ms,
+        pass_rate_delta=round(target_summary.pass_rate - base_summary.pass_rate, 2),
+        tests_delta=target_tests - base_tests,
+        stages_passed_delta=target_summary.stages_passed - base_summary.stages_passed,
+        token_delta=target_tokens - base_tokens,
+        cost_delta_usd=round(target_cost - base_cost, 6),
+        latency_p95_delta_ms=round(target_p95 - base_p95, 2),
+        eval_pass_rate_delta=round(target_eval_pr - base_eval_pr, 2),
+        project_deltas=project_deltas,
     )
 
 

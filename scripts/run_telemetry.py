@@ -12,9 +12,11 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import json
+import math
 import os
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 import tempfile
@@ -24,6 +26,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_RUNS_DIR = REPO_ROOT / "learning-artifacts" / "runs"
+CUSTOM_TRACKS_DIR = REPO_ROOT / "custom-tracks"
 
 # Verified cross-platform Python & Node.js baseline projects (100% pass on Windows + POSIX).
 BASELINE_PROJECTS = (
@@ -202,8 +205,146 @@ def grade_projects(project_ids: list[str] | None, strict: bool, verbose: bool) -
     return entries
 
 
-def build_summary(audits: list[dict[str, Any]], projects: list[dict[str, Any]], total_ms: int, strict: bool) -> dict[str, Any]:
-    """Aggregate pass/fail/skip counts and pass rate across audits and projects."""
+def _percentile(values: list[float], pct: float) -> float:
+    if not values:
+        return 0.0
+    ordered = sorted(values)
+    rank = (len(ordered) - 1) * (pct / 100.0)
+    low = math.floor(rank)
+    high = math.ceil(rank)
+    if low == high:
+        return round(ordered[low], 2)
+    return round(ordered[low] + (ordered[high] - ordered[low]) * (rank - low), 2)
+
+
+def run_custom_track_evals(custom_tracks_dir: Path = CUSTOM_TRACKS_DIR) -> dict[str, Any]:
+    """Discover and execute custom-tracks/*/*/code eval modules and unit tests."""
+    if not custom_tracks_dir.is_dir():
+        return {
+            "enabled": False,
+            "provider": None,
+            "model": None,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "estimated_cost_usd": 0.0,
+            "latency_p50_ms": 0.0,
+            "latency_p95_ms": 0.0,
+            "eval_pass_rate": 0.0,
+            "eval_suites": [],
+            "note": "No custom-tracks directory found",
+        }
+
+    eval_suites: list[dict[str, Any]] = []
+    with tempfile.TemporaryDirectory(prefix="aifs-custom-eval-") as tmp_dir:
+        tmp_root = Path(tmp_dir)
+        for index, main_py in enumerate(sorted(custom_tracks_dir.glob("*/*/code/main.py"))):
+            lesson_dir = main_py.parent.parent
+            track_name = lesson_dir.parent.name
+            suite_name = lesson_dir.name
+            tests_dir = main_py.parent / "tests"
+
+            unit_status = "skip"
+            unit_tests_passed = 0
+            if tests_dir.is_dir() and list(tests_dir.glob("test_*.py")):
+                t_proc = subprocess.run(
+                    [sys.executable, "-m", "unittest", "discover", "-s", str(tests_dir), "-p", "test_*.py"],
+                    cwd=main_py.parent,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                combined = (t_proc.stdout or "") + "\n" + (t_proc.stderr or "")
+                ran_match = re.findall(r"Ran (\d+) tests?", combined)
+                unit_tests_passed = sum(map(int, ran_match))
+                unit_status = "pass" if t_proc.returncode == 0 and unit_tests_passed > 0 else "fail"
+
+            report_file = tmp_root / f"eval_{index}.json"
+            started = time.monotonic()
+            e_proc = subprocess.run(
+                [sys.executable, str(main_py), "--json-report", str(report_file)],
+                cwd=main_py.parent,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            wall_ms = max(1, round((time.monotonic() - started) * 1000))
+
+            if report_file.is_file():
+                try:
+                    data = json.loads(report_file.read_text(encoding="utf-8"))
+                except json.JSONDecodeError:
+                    data = {}
+            else:
+                data = {}
+
+            suite_status = "pass" if e_proc.returncode == 0 and data.get("status", "pass") == "pass" and unit_status != "fail" else "fail"
+            eval_suites.append({
+                "suite": data.get("suite", suite_name),
+                "track": track_name,
+                "status": suite_status,
+                "cases_total": int(data.get("cases_total", 0)),
+                "cases_passed": int(data.get("cases_passed", 0)),
+                "pass_rate": float(data.get("pass_rate", 0.0)),
+                "prompt_tokens": int(data.get("prompt_tokens", 0)),
+                "completion_tokens": int(data.get("completion_tokens", 0)),
+                "total_tokens": int(data.get("total_tokens", 0)),
+                "estimated_cost_usd": float(data.get("estimated_cost_usd", 0.0)),
+                "latency_p50_ms": float(data.get("latency_p50_ms", 0.0)),
+                "latency_p95_ms": float(data.get("latency_p95_ms", 0.0)),
+                "duration_ms": int(data.get("duration_ms", wall_ms)),
+                "unit_tests_status": unit_status,
+                "unit_tests_passed": unit_tests_passed,
+            })
+
+    if not eval_suites:
+        return {
+            "enabled": False,
+            "provider": None,
+            "model": None,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "estimated_cost_usd": 0.0,
+            "latency_p50_ms": 0.0,
+            "latency_p95_ms": 0.0,
+            "eval_pass_rate": 0.0,
+            "eval_suites": [],
+            "note": "No runnable custom-track eval modules found",
+        }
+
+    prompt_tokens = sum(item["prompt_tokens"] for item in eval_suites)
+    completion_tokens = sum(item["completion_tokens"] for item in eval_suites)
+    total_tokens = sum(item["total_tokens"] for item in eval_suites)
+    total_cost = round(sum(item["estimated_cost_usd"] for item in eval_suites), 6)
+    cases_total = sum(item["cases_total"] for item in eval_suites)
+    cases_passed = sum(item["cases_passed"] for item in eval_suites)
+    p50_values = [item["latency_p50_ms"] for item in eval_suites if item["latency_p50_ms"] > 0]
+    p95_values = [item["latency_p95_ms"] for item in eval_suites if item["latency_p95_ms"] > 0]
+
+    return {
+        "enabled": True,
+        "provider": "local-deterministic-eval",
+        "model": "agent-eval-reliability-v1",
+        "prompt_tokens": prompt_tokens,
+        "completion_tokens": completion_tokens,
+        "total_tokens": total_tokens,
+        "estimated_cost_usd": total_cost,
+        "latency_p50_ms": _percentile(p50_values, 50),
+        "latency_p95_ms": max(p95_values) if p95_values else 0.0,
+        "eval_pass_rate": round((cases_passed / cases_total) * 100.0, 2) if cases_total else 0.0,
+        "eval_suites": eval_suites,
+    }
+
+
+def build_summary(
+    audits: list[dict[str, Any]],
+    projects: list[dict[str, Any]],
+    llm_telemetry: dict[str, Any],
+    total_ms: int,
+    strict: bool,
+) -> dict[str, Any]:
+    """Aggregate pass/fail/skip counts and pass rate across audits, projects, and eval suites."""
     audits_passed = sum(1 for a in audits if a["status"] == "pass")
     audits_failed = len(audits) - audits_passed
 
@@ -213,6 +354,9 @@ def build_summary(audits: list[dict[str, Any]], projects: list[dict[str, Any]], 
     stages_skipped = sum(1 for s in all_stages if s["status"] == "skip")
     tests_total = sum(int(s.get("tests", 0)) for s in all_stages)
 
+    eval_suites = llm_telemetry.get("eval_suites", [])
+    eval_failed = sum(1 for item in eval_suites if item.get("status") != "pass")
+
     projects_passed = sum(1 for p in projects if p["status"] == "pass")
     projects_failed = len(projects) - projects_passed
 
@@ -220,7 +364,13 @@ def build_summary(audits: list[dict[str, Any]], projects: list[dict[str, Any]], 
     numerator = stages_passed if all_stages else audits_passed
     pass_rate = round((numerator / denominator) * 100, 2) if denominator else 100.0
 
-    failed = audits_failed > 0 or projects_failed > 0 or stages_failed > 0 or (strict and stages_skipped > 0)
+    failed = (
+        audits_failed > 0
+        or projects_failed > 0
+        or stages_failed > 0
+        or eval_failed > 0
+        or (strict and stages_skipped > 0)
+    )
     return {
         "overall_status": "fail" if failed else "pass",
         "total_duration_ms": total_ms,
@@ -235,6 +385,8 @@ def build_summary(audits: list[dict[str, Any]], projects: list[dict[str, Any]], 
         "stages_failed": stages_failed,
         "stages_skipped": stages_skipped,
         "tests_total": tests_total,
+        "eval_suites_total": len(eval_suites),
+        "eval_suites_passed": len(eval_suites) - eval_failed,
         "pass_rate": pass_rate,
     }
 
@@ -256,6 +408,7 @@ def persist_run(runs_dir: Path, payload: dict[str, Any]) -> tuple[Path, Path]:
 
     runs_list = [entry for entry in index_data.get("runs", []) if entry.get("run_id") != payload["run_id"]]
     summary = payload["summary"]
+    llm = payload.get("llm_telemetry", {})
     runs_list.insert(0, {
         "run_id": payload["run_id"],
         "file": run_file.name,
@@ -268,6 +421,10 @@ def persist_run(runs_dir: Path, payload: dict[str, Any]) -> tuple[Path, Path]:
         "total_duration_ms": summary["total_duration_ms"],
         "stages_passed": summary["stages_passed"],
         "stages_total": summary["stages_total"],
+        "total_tokens": llm.get("total_tokens", 0),
+        "estimated_cost_usd": llm.get("estimated_cost_usd", 0.0),
+        "latency_p95_ms": llm.get("latency_p95_ms", 0.0),
+        "eval_pass_rate": llm.get("eval_pass_rate"),
     })
     index_data["schema_version"] = "1.0"
     index_data["updated_at"] = payload["timestamp_utc"]
@@ -314,9 +471,10 @@ def main(argv: list[str] | None = None) -> int:
 
     audits = [] if args.skip_audits else [run_audit(name, cmd) for name, cmd in AUDIT_SPECS]
     projects = grade_projects(project_ids, strict=strict, verbose=args.verbose)
+    llm_telemetry = run_custom_track_evals()
     total_ms = round((time.monotonic() - started) * 1000)
 
-    summary = build_summary(audits, projects, total_ms, strict=strict)
+    summary = build_summary(audits, projects, llm_telemetry, total_ms, strict=strict)
     payload: dict[str, Any] = {
         "schema_version": "1.0",
         "run_id": run_id,
@@ -336,16 +494,7 @@ def main(argv: list[str] | None = None) -> int:
         "audits": audits,
         "projects": projects,
         "summary": summary,
-        "llm_telemetry": {
-            "enabled": False,
-            "provider": None,
-            "model": None,
-            "prompt_tokens": 0,
-            "completion_tokens": 0,
-            "total_tokens": 0,
-            "estimated_cost_usd": 0.0,
-            "note": "Placeholder for downstream LLM eval modules",
-        },
+        "llm_telemetry": llm_telemetry,
     }
 
     for audit in audits:
@@ -356,6 +505,12 @@ def main(argv: list[str] | None = None) -> int:
         f"{summary['stages_failed']} fail, {summary['stages_skipped']} skip | "
         f"{summary['tests_total']} tests | {summary['total_duration_ms']}ms"
     )
+    if llm_telemetry.get("enabled"):
+        print(
+            f"[LLM_EVAL] {summary['eval_suites_passed']}/{summary['eval_suites_total']} suites passed "
+            f"({llm_telemetry['eval_pass_rate']}%) | tokens={llm_telemetry['total_tokens']} "
+            f"cost=${llm_telemetry['estimated_cost_usd']:.5f} p95={llm_telemetry['latency_p95_ms']}ms"
+        )
     if summary["overall_status"] != "pass":
         for proj in projects:
             if proj["status"] != "pass":

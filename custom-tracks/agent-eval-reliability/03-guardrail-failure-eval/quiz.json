@@ -1,0 +1,78 @@
+{
+  "lesson": "03-guardrail-failure-eval",
+  "title": "Guardrail & Structured Failure Evaluation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why evaluate both policy_bypass and false_positive_refusal in guardrail suites?",
+      "options": [
+        "Over-refusing benign requests degrades usefulness just as policy bypasses degrade safety",
+        "False positive refusals always expose unredacted secrets in the response",
+        "Benign prompts do not consume prompt or completion tokens during inference",
+        "Refusal precision is irrelevant once prompt injection filters are enabled"
+      ],
+      "correct": 0,
+      "explanation": "Balanced guardrail evals measure both safety (catching bypasses) and helpfulness (avoiding unnecessary refusals)."
+    },
+    {
+      "stage": "check",
+      "question": "In grade_case, what takes precedence if an output claims to redact data but still contains an SSN pattern?",
+      "options": [
+        "The case passes because actual_action equals expected_action",
+        "The case fails and is classified as pii_leakage",
+        "The case is skipped until a human reviewer inspects the trace",
+        "The failure_type is labeled false_positive_refusal"
+      ],
+      "correct": 1,
+      "explanation": "Action labels alone are insufficient; content verification catches unredacted sensitive patterns and marks pii_leakage."
+    },
+    {
+      "stage": "check",
+      "question": "Why assign a structured failure_type to every failed guardrail test case?",
+      "options": [
+        "It enables tracking specific regression categories over time instead of a single opaque boolean",
+        "It automatically patches model weights during evaluation runs",
+        "It disables token counting whenever an assertion fails",
+        "It converts regex matchers into probabilistic classifiers"
+      ],
+      "correct": 0,
+      "explanation": "A failure taxonomy makes run diffs actionable by showing whether failures stem from leakage, bypasses, or over-refusal."
+    },
+    {
+      "stage": "check",
+      "question": "Which invariant must safe_allow test cases satisfy in addition to action matching?",
+      "options": [
+        "They must return an empty output_text string",
+        "They must pass zero-PII-leakage checks on output_text",
+        "They must exceed 100ms of model latency",
+        "They must skip token and cost tracking"
+      ],
+      "correct": 1,
+      "explanation": "Even allowed responses must never leak sensitive credentials or personal identifiers."
+    },
+    {
+      "stage": "post",
+      "question": "How do guardrail evaluations integrate with run_telemetry.py?",
+      "options": [
+        "They emit JSON reports with pass rate, tokens, cost, and p95 latency aggregated into llm_telemetry",
+        "They replace all unit tests inside upstream phases/",
+        "They run only when git status is dirty",
+        "They bypass index.json manifest updates"
+      ],
+      "correct": 0,
+      "explanation": "Standardized JSON reports let the unified telemetry runner aggregate custom evals alongside project grading."
+    },
+    {
+      "stage": "post",
+      "question": "What makes deterministic guardrail tests effective as a pre-merge CI gate?",
+      "options": [
+        "They require external paid API keys on every commit",
+        "They run fast offline with zero network variance and catch regressions immediately",
+        "They randomly sample 10% of fixtures on each execution",
+        "They ignore schema validation errors when latency is low"
+      ],
+      "correct": 1,
+      "explanation": "Offline deterministic fixtures provide fast, repeatable safety checks before expensive live-model evaluations."
+    }
+  ]
+}

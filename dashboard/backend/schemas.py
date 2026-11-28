@@ -100,6 +100,47 @@ class TelemetryRunSummary(BaseModel):
     total_duration_ms: int
     stages_passed: int
     stages_total: int
+    total_tokens: int = 0
+    estimated_cost_usd: float = 0.0
+    latency_p95_ms: float = 0.0
+    eval_pass_rate: float | None = None
+
+
+class LlmEvalSuiteResult(BaseModel):
+    """Telemetry breakdown for one custom-track evaluation suite."""
+
+    suite: str
+    track: str
+    status: str
+    cases_total: int = 0
+    cases_passed: int = 0
+    pass_rate: float = 0.0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    total_tokens: int = 0
+    estimated_cost_usd: float = 0.0
+    latency_p50_ms: float = 0.0
+    latency_p95_ms: float = 0.0
+    duration_ms: int = 0
+    unit_tests_status: str | None = None
+    unit_tests_passed: int = 0
+
+
+class LlmTelemetry(BaseModel):
+    """Aggregated token, cost, latency, and pass-rate telemetry for LLM eval suites."""
+
+    enabled: bool = False
+    provider: str | None = None
+    model: str | None = None
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    total_tokens: int = 0
+    estimated_cost_usd: float = 0.0
+    latency_p50_ms: float = 0.0
+    latency_p95_ms: float = 0.0
+    eval_pass_rate: float = 0.0
+    eval_suites: list[LlmEvalSuiteResult] = Field(default_factory=list)
+    note: str | None = None
 
 
 class TelemetryRunDetail(BaseModel):
@@ -114,7 +155,37 @@ class TelemetryRunDetail(BaseModel):
     audits: list[AuditResult] = Field(default_factory=list)
     projects: list[ProjectResult] = Field(default_factory=list)
     summary: dict[str, Any] = Field(default_factory=dict)
-    llm_telemetry: dict[str, Any] = Field(default_factory=dict)
+    llm_telemetry: LlmTelemetry = Field(default_factory=LlmTelemetry)
+
+
+class ProjectDelta(BaseModel):
+    """Per-project latency and stage pass delta between two runs."""
+
+    project_id: str
+    title: str
+    base_status: str | None = None
+    target_status: str | None = None
+    base_duration_ms: int = 0
+    target_duration_ms: int = 0
+    duration_delta_ms: int = 0
+    stages_passed_delta: int = 0
+
+
+class RunCompareResponse(BaseModel):
+    """Response payload for GET /api/v1/telemetry/runs/compare."""
+
+    has_comparison: bool
+    base_run: TelemetryRunSummary | None = None
+    target_run: TelemetryRunSummary | None = None
+    duration_delta_ms: int = 0
+    pass_rate_delta: float = 0.0
+    tests_delta: int = 0
+    stages_passed_delta: int = 0
+    token_delta: int = 0
+    cost_delta_usd: float = 0.0
+    latency_p95_delta_ms: float = 0.0
+    eval_pass_rate_delta: float = 0.0
+    project_deltas: list[ProjectDelta] = Field(default_factory=list)
 
 
 class TelemetryRunsResponse(BaseModel):

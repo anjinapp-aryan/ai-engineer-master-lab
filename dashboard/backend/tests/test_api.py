@@ -10,7 +10,7 @@ import unittest
 
 from fastapi.testclient import TestClient
 
-from dashboard.backend.indexer import load_progress, scan_curriculum
+from dashboard.backend.indexer import compare_telemetry_runs, load_progress, scan_curriculum
 from dashboard.backend.main import app
 
 
@@ -169,6 +169,60 @@ class DashboardApiTests(unittest.TestCase):
     def test_runner_unknown_job_returns_404(self) -> None:
         resp = self.client.get("/api/v1/runner/jobs/nonexistent")
         self.assertEqual(resp.status_code, 404)
+
+    def test_curriculum_indexes_custom_capstone_track(self) -> None:
+        resp = self.client.get("/api/v1/curriculum?source=custom-tracks")
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        tracks = {p["slug"]: p for p in data["phases"]}
+        self.assertIn("agent-eval-reliability", tracks)
+        track = tracks["agent-eval-reliability"]
+        self.assertEqual(track["lesson_count"], 3)
+        for lesson in track["lessons"]:
+            self.assertTrue(lesson["has_code"])
+            self.assertTrue(lesson["has_quiz"])
+            self.assertTrue(lesson["has_outputs"])
+            self.assertIn("Python", lesson["languages"])
+
+    def test_compare_telemetry_runs_deltas_and_404(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            runs_dir = root / "learning-artifacts" / "runs"
+            runs_dir.mkdir(parents=True)
+            run1 = {
+                "run_id": "run_1",
+                "timestamp_utc": "2026-11-28T01:00:00+00:00",
+                "git": {"short_commit": "aaa111"},
+                "config": {"mode": "benchmark", "suite": "baseline"},
+                "projects": [{"id": "p1", "title": "P1", "status": "pass", "duration_ms": 500, "stages": [{"id": "s1", "number": 1, "language": "python", "status": "pass"}]}],
+                "summary": {"overall_status": "pass", "pass_rate": 100.0, "total_duration_ms": 1000, "stages_passed": 1, "stages_total": 1, "tests_total": 10},
+                "llm_telemetry": {"enabled": True, "total_tokens": 1000, "estimated_cost_usd": 0.002, "latency_p95_ms": 20.0, "eval_pass_rate": 95.0},
+            }
+            run2 = {
+                "run_id": "run_2",
+                "timestamp_utc": "2026-11-28T02:00:00+00:00",
+                "git": {"short_commit": "bbb222"},
+                "config": {"mode": "benchmark", "suite": "baseline"},
+                "projects": [{"id": "p1", "title": "P1", "status": "pass", "duration_ms": 420, "stages": [{"id": "s1", "number": 1, "language": "python", "status": "pass"}]}],
+                "summary": {"overall_status": "pass", "pass_rate": 100.0, "total_duration_ms": 850, "stages_passed": 1, "stages_total": 1, "tests_total": 12},
+                "llm_telemetry": {"enabled": True, "total_tokens": 1400, "estimated_cost_usd": 0.003, "latency_p95_ms": 25.0, "eval_pass_rate": 100.0},
+            }
+            (runs_dir / "run_1.json").write_text(json.dumps(run1), encoding="utf-8")
+            (runs_dir / "run_2.json").write_text(json.dumps(run2), encoding="utf-8")
+
+            cmp = compare_telemetry_runs(repo_root=root)
+            self.assertTrue(cmp.has_comparison)
+            self.assertEqual(cmp.base_run.run_id, "run_1")
+            self.assertEqual(cmp.target_run.run_id, "run_2")
+            self.assertEqual(cmp.duration_delta_ms, -150)
+            self.assertEqual(cmp.tests_delta, 2)
+            self.assertEqual(cmp.token_delta, 400)
+            self.assertAlmostEqual(cmp.cost_delta_usd, 0.001, places=6)
+            self.assertEqual(cmp.eval_pass_rate_delta, 5.0)
+            self.assertEqual(cmp.project_deltas[0].duration_delta_ms, -80)
+
+        resp_404 = self.client.get("/api/v1/telemetry/runs/compare?base=does-not-exist")
+        self.assertEqual(resp_404.status_code, 404)
 
 
 if __name__ == "__main__":

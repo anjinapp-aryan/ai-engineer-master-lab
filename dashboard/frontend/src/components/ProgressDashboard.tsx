@@ -1,4 +1,5 @@
-import { CheckCircle2, Layers, ListChecks, ShieldCheck } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Check, CheckCircle2, Copy, Layers, ListChecks, Search, ShieldCheck, XCircle } from 'lucide-react';
 import type { ProgressResponse, TelemetryRunsResponse } from '../types';
 
 interface ProgressDashboardProps {
@@ -6,7 +7,31 @@ interface ProgressDashboardProps {
   telemetry: TelemetryRunsResponse | null;
 }
 
+type ProjectFilter = 'all' | 'passed' | 'lagging';
+
 export function ProgressDashboard({ progress, telemetry }: ProgressDashboardProps) {
+  const [projFilter, setProjFilter] = useState<ProjectFilter>('all');
+  const [projQuery, setProjQuery] = useState('');
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const filteredProjects = useMemo(() => {
+    const list = progress?.project_stage_completions ?? [];
+    const q = projQuery.trim().toLowerCase();
+    return list.filter((proj) => {
+      if (projFilter === 'passed' && proj.latest_status !== 'pass') return false;
+      if (projFilter === 'lagging' && proj.latest_status === 'pass' && proj.completion_pct >= 100) return false;
+      if (q && !proj.title.toLowerCase().includes(q) && !proj.project_id.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }, [progress, projFilter, projQuery]);
+
+  const handleCopyCommand = (projectId: string) => {
+    const cmd = `python scripts/project_test.py ${projectId} --solution`;
+    void navigator.clipboard?.writeText(cmd);
+    setCopiedId(projectId);
+    window.setTimeout(() => setCopiedId((prev) => (prev === projectId ? null : prev)), 1500);
+  };
+
   if (!progress) {
     return (
       <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 text-sm text-slate-400">
@@ -143,9 +168,9 @@ export function ProgressDashboard({ progress, telemetry }: ProgressDashboardProp
         </div>
       </div>
 
-      {/* Cross-referenced Project Stage Grid */}
+      {/* Cross-referenced Project Stage Grid with Quick Filter & Command Copy */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-200">
             <Layers className="h-4 w-4 text-emerald-400" />
             <span>Verified Project Cross-Ref</span>
@@ -155,28 +180,73 @@ export function ProgressDashboard({ progress, telemetry }: ProgressDashboardProp
           )}
         </div>
 
-        <div className="mt-3 max-h-40 space-y-1.5 overflow-y-auto pr-1">
-          {progress.project_stage_completions.length === 0 ? (
-            <p className="text-xs text-slate-500">No telemetry runs recorded yet. Run Benchmark to populate.</p>
+        <div className="mt-2.5 flex items-center gap-2">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-slate-500" />
+            <input
+              type="text"
+              value={projQuery}
+              onChange={(e) => setProjQuery(e.target.value)}
+              placeholder="Filter projects..."
+              className="w-full rounded-lg border border-slate-800 bg-slate-950 py-1 pl-7 pr-2 text-[11px] text-slate-200 placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+            />
+          </div>
+          <div className="flex rounded-lg border border-slate-800 bg-slate-950 p-0.5 text-[10px]">
+            {(['all', 'passed', 'lagging'] as ProjectFilter[]).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setProjFilter(tab)}
+                className={`rounded px-2 py-0.5 font-medium capitalize transition ${
+                  projFilter === tab ? 'bg-emerald-500/20 text-emerald-300' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-2.5 max-h-36 space-y-1.5 overflow-y-auto pr-1">
+          {filteredProjects.length === 0 ? (
+            <p className="py-3 text-center text-xs text-slate-500">
+              {progress.project_stage_completions.length === 0
+                ? 'No telemetry runs recorded yet.'
+                : 'No projects match this filter.'}
+            </p>
           ) : (
-            progress.project_stage_completions.map((proj) => (
+            filteredProjects.map((proj) => (
               <div
                 key={proj.project_id}
                 className="flex items-center justify-between rounded-lg border border-slate-800/70 bg-slate-950/60 px-2.5 py-1.5 text-xs"
               >
                 <div className="flex items-center gap-2 truncate">
-                  <CheckCircle2
-                    className={`h-3.5 w-3.5 shrink-0 ${
-                      proj.latest_status === 'pass' ? 'text-emerald-400' : 'text-rose-400'
-                    }`}
-                  />
+                  {proj.latest_status === 'pass' ? (
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                  ) : (
+                    <XCircle className="h-3.5 w-3.5 shrink-0 text-rose-400" />
+                  )}
                   <span className="truncate text-slate-200" title={proj.title}>
                     {proj.title}
                   </span>
                 </div>
-                <span className="ml-2 shrink-0 font-mono text-[11px] text-slate-400">
-                  {proj.stages_passed}/{proj.stages_total}
-                </span>
+                <div className="ml-2 flex shrink-0 items-center gap-2">
+                  <span className="font-mono text-[11px] text-slate-400">
+                    {proj.stages_passed}/{proj.stages_total}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyCommand(proj.project_id)}
+                    title={`Copy: python scripts/project_test.py ${proj.project_id} --solution`}
+                    className="rounded border border-slate-800 bg-slate-900 p-1 text-slate-400 transition hover:border-slate-700 hover:text-emerald-300"
+                  >
+                    {copiedId === proj.project_id ? (
+                      <Check className="h-3 w-3 text-emerald-400" />
+                    ) : (
+                      <Copy className="h-3 w-3" />
+                    )}
+                  </button>
+                </div>
               </div>
             ))
           )}

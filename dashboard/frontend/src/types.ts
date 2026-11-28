@@ -86,6 +86,43 @@ export interface TelemetryRunSummary {
   total_duration_ms: number;
   stages_passed: number;
   stages_total: number;
+  total_tokens?: number;
+  estimated_cost_usd?: number;
+  latency_p95_ms?: number;
+  eval_pass_rate?: number | null;
+}
+
+export interface LlmEvalSuiteResult {
+  suite: string;
+  track: string;
+  status: string;
+  cases_total: number;
+  cases_passed: number;
+  pass_rate: number;
+  prompt_tokens: number;
+  completion_tokens: number;
+  total_tokens: number;
+  estimated_cost_usd: number;
+  latency_p50_ms: number;
+  latency_p95_ms: number;
+  duration_ms: number;
+  unit_tests_status?: string | null;
+  unit_tests_passed: number;
+}
+
+export interface LlmTelemetry {
+  enabled: boolean;
+  provider: string | null;
+  model: string | null;
+  prompt_tokens: number;
+  completion_tokens: number;
+  total_tokens: number;
+  estimated_cost_usd: number;
+  latency_p50_ms?: number;
+  latency_p95_ms?: number;
+  eval_pass_rate?: number;
+  eval_suites?: LlmEvalSuiteResult[];
+  note?: string | null;
 }
 
 export interface TelemetryRunDetail {
@@ -111,9 +148,37 @@ export interface TelemetryRunDetail {
     stages_failed?: number;
     stages_skipped?: number;
     tests_total?: number;
+    eval_suites_total?: number;
+    eval_suites_passed?: number;
     pass_rate?: number;
   };
-  llm_telemetry: Record<string, unknown>;
+  llm_telemetry: LlmTelemetry;
+}
+
+export interface ProjectDelta {
+  project_id: string;
+  title: string;
+  base_status: string | null;
+  target_status: string | null;
+  base_duration_ms: number;
+  target_duration_ms: number;
+  duration_delta_ms: number;
+  stages_passed_delta: number;
+}
+
+export interface RunCompareResponse {
+  has_comparison: boolean;
+  base_run: TelemetryRunSummary | null;
+  target_run: TelemetryRunSummary | null;
+  duration_delta_ms: number;
+  pass_rate_delta: number;
+  tests_delta: number;
+  stages_passed_delta: number;
+  token_delta: number;
+  cost_delta_usd: number;
+  latency_p95_delta_ms: number;
+  eval_pass_rate_delta: number;
+  project_deltas: ProjectDelta[];
 }
 
 export interface TelemetryRunsResponse {

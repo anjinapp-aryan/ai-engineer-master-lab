@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "policy_name": "agent-trace-sla",
+  "max_trace_ms": 150.0,
+  "max_trace_cost_usd": 0.02,
+  "alert_p95_ms": 120.0
+}
