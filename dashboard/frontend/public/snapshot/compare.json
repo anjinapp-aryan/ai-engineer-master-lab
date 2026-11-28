@@ -1,0 +1,437 @@
+{
+  "has_comparison": true,
+  "base_run": {
+    "run_id": "run_20261128T091758Z",
+    "file": "run_20261128T091758Z.json",
+    "timestamp_utc": "2026-11-28T09:17:58.325541+00:00",
+    "git_commit": "636803ac9",
+    "mode": "benchmark",
+    "suite": "baseline",
+    "overall_status": "pass",
+    "pass_rate": 100.0,
+    "total_duration_ms": 34703,
+    "stages_passed": 158,
+    "stages_total": 158,
+    "total_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "latency_p95_ms": 0.0,
+    "eval_pass_rate": null
+  },
+  "target_run": {
+    "run_id": "run_20261128T132630Z",
+    "file": "run_20261128T132630Z.json",
+    "timestamp_utc": "2026-11-28T13:26:30.750323+00:00",
+    "git_commit": "b7a8e6b58",
+    "mode": "benchmark",
+    "suite": "baseline",
+    "overall_status": "pass",
+    "pass_rate": 100.0,
+    "total_duration_ms": 34203,
+    "stages_passed": 158,
+    "stages_total": 158,
+    "total_tokens": 7403,
+    "estimated_cost_usd": 0.016091,
+    "latency_p95_ms": 94.45,
+    "eval_pass_rate": 100.0
+  },
+  "duration_delta_ms": -500,
+  "pass_rate_delta": 0.0,
+  "tests_delta": 0,
+  "stages_passed_delta": 0,
+  "token_delta": 7403,
+  "cost_delta_usd": 0.016091,
+  "latency_p95_delta_ms": 94.45,
+  "eval_pass_rate_delta": 100.0,
+  "project_deltas": [
+    {
+      "project_id": "agent-budget-planner",
+      "title": "Agent Budget Planner",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 688,
+      "target_duration_ms": 672,
+      "duration_delta_ms": -16,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "agent-trace-debugger",
+      "title": "Agent Trace Debugger",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 1063,
+      "target_duration_ms": 985,
+      "duration_delta_ms": -78,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "binary-inspector",
+      "title": "Binary Inspector",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 1422,
+      "target_duration_ms": 1359,
+      "duration_delta_ms": -63,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "bookmark-path-organizer",
+      "title": "Bookmark Path Organizer",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 829,
+      "target_duration_ms": 765,
+      "duration_delta_ms": -64,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "calendar-focus-planner",
+      "title": "Calendar Focus Planner",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 968,
+      "target_duration_ms": 937,
+      "duration_delta_ms": -31,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "catalog-record-linker",
+      "title": "Catalog Record Linker",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 532,
+      "target_duration_ms": 515,
+      "duration_delta_ms": -17,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "chart-storyboard-builder",
+      "title": "Chart Storyboard Builder",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 531,
+      "target_duration_ms": 500,
+      "duration_delta_ms": -31,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "community-learning-path-finder",
+      "title": "Community Learning Path Finder",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 500,
+      "target_duration_ms": 500,
+      "duration_delta_ms": 0,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "csv-repair-workbench",
+      "title": "CSV Repair Workbench",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 531,
+      "target_duration_ms": 516,
+      "duration_delta_ms": -15,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "database-migration-rehearsal",
+      "title": "Database Migration Rehearsal",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 688,
+      "target_duration_ms": 657,
+      "duration_delta_ms": -31,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "dataset-contract-gate",
+      "title": "Dataset Contract Gate",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 703,
+      "target_duration_ms": 688,
+      "duration_delta_ms": -15,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "dataset-split-auditor",
+      "title": "Dataset Split Auditor",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 641,
+      "target_duration_ms": 563,
+      "duration_delta_ms": -78,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "decision-tradeoff-explorer",
+      "title": "Decision Tradeoff Explorer",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 875,
+      "target_duration_ms": 828,
+      "duration_delta_ms": -47,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "diagram-reading-companion",
+      "title": "Diagram Reading Companion",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 844,
+      "target_duration_ms": 797,
+      "duration_delta_ms": -47,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "doc-qa-with-citations",
+      "title": "Document QA With Citations and LangChain",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 594,
+      "target_duration_ms": 594,
+      "duration_delta_ms": 0,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "document-extraction-desk",
+      "title": "Document Extraction Review Desk",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 671,
+      "target_duration_ms": 625,
+      "duration_delta_ms": -46,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "field-notes-map-builder",
+      "title": "Field Notes Map Builder",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 828,
+      "target_duration_ms": 859,
+      "duration_delta_ms": 31,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "glossary-hovercard-publisher",
+      "title": "Glossary Hovercard Publisher",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 797,
+      "target_duration_ms": 812,
+      "duration_delta_ms": 15,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "infrastructure-plan-explainer",
+      "title": "Infrastructure Plan Explainer",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 531,
+      "target_duration_ms": 531,
+      "duration_delta_ms": 0,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "json-schema-output-guard",
+      "title": "JSON Schema Output Guard",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 922,
+      "target_duration_ms": 938,
+      "duration_delta_ms": 16,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "local-model-eval-harness",
+      "title": "Local Model Evaluation Harness",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 657,
+      "target_duration_ms": 610,
+      "duration_delta_ms": -47,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "meeting-notes-to-actions",
+      "title": "Meeting Notes to Actions",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 609,
+      "target_duration_ms": 609,
+      "duration_delta_ms": 0,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "multi-agent-code-review-panel",
+      "title": "Multi-Agent Code Review Panel",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 1344,
+      "target_duration_ms": 1328,
+      "duration_delta_ms": -16,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "plain-language-rewrite-desk",
+      "title": "Plain Language Rewrite Desk",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 844,
+      "target_duration_ms": 828,
+      "duration_delta_ms": -16,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "prompt-regression-tester",
+      "title": "Prompt Regression Tester",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 484,
+      "target_duration_ms": 469,
+      "duration_delta_ms": -15,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "report-judge",
+      "title": "Report Judge",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 515,
+      "target_duration_ms": 484,
+      "duration_delta_ms": -31,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "retrieval-evaluation-lab",
+      "title": "Retrieval Evaluation Lab",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 484,
+      "target_duration_ms": 500,
+      "duration_delta_ms": 16,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "self-improving-skill-loop",
+      "title": "Self-Improving Skill Loop",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 500,
+      "target_duration_ms": 469,
+      "duration_delta_ms": -31,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "sensitive-text-redaction-gate",
+      "title": "Sensitive Text Redaction Gate",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 781,
+      "target_duration_ms": 750,
+      "duration_delta_ms": -31,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "service-ownership-navigator",
+      "title": "Service Ownership Navigator",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 844,
+      "target_duration_ms": 797,
+      "duration_delta_ms": -47,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "skill-router",
+      "title": "Skill Router",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 875,
+      "target_duration_ms": 828,
+      "duration_delta_ms": -47,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "subtitle-localization-desk",
+      "title": "Subtitle Localization Desk",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 516,
+      "target_duration_ms": 515,
+      "duration_delta_ms": -1,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "support-agent-with-google-adk",
+      "title": "Support Agent With Google ADK",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 485,
+      "target_duration_ms": 468,
+      "duration_delta_ms": -17,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "tool-contract-migration-checker",
+      "title": "Tool Contract Migration Checker",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 719,
+      "target_duration_ms": 750,
+      "duration_delta_ms": 31,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "typed-workflow-agent-with-mastra",
+      "title": "Typed Workflow Agent with Mastra",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 828,
+      "target_duration_ms": 813,
+      "duration_delta_ms": -15,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "ui-string-localization-workbench",
+      "title": "UI String Localization Workbench",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 813,
+      "target_duration_ms": 782,
+      "duration_delta_ms": -31,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "vocabulary-autocomplete-pad",
+      "title": "Vocabulary Autocomplete Pad",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 828,
+      "target_duration_ms": 797,
+      "duration_delta_ms": -31,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "workflow-hooks",
+      "title": "Self-Correcting Workflow Hooks",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 860,
+      "target_duration_ms": 812,
+      "duration_delta_ms": -48,
+      "stages_passed_delta": 0
+    },
+    {
+      "project_id": "workshop-materials-planner",
+      "title": "Workshop Materials Planner",
+      "base_status": "pass",
+      "target_status": "pass",
+      "base_duration_ms": 531,
+      "target_duration_ms": 515,
+      "duration_delta_ms": -16,
+      "stages_passed_delta": 0
+    }
+  ]
+}

@@ -1,0 +1,2186 @@
+{
+  "runs_dir": "learning-artifacts/runs",
+  "total_runs": 2,
+  "runs": [
+    {
+      "run_id": "run_20261128T132630Z",
+      "file": "run_20261128T132630Z.json",
+      "timestamp_utc": "2026-11-28T13:26:30.750323+00:00",
+      "git_commit": "b7a8e6b58",
+      "mode": "benchmark",
+      "suite": "baseline",
+      "overall_status": "pass",
+      "pass_rate": 100.0,
+      "total_duration_ms": 34203,
+      "stages_passed": 158,
+      "stages_total": 158,
+      "total_tokens": 7403,
+      "estimated_cost_usd": 0.016091,
+      "latency_p95_ms": 94.45,
+      "eval_pass_rate": 100.0
+    },
+    {
+      "run_id": "run_20261128T091758Z",
+      "file": "run_20261128T091758Z.json",
+      "timestamp_utc": "2026-11-28T09:17:58.325541+00:00",
+      "git_commit": "636803ac9",
+      "mode": "benchmark",
+      "suite": "baseline",
+      "overall_status": "pass",
+      "pass_rate": 100.0,
+      "total_duration_ms": 34703,
+      "stages_passed": 158,
+      "stages_total": 158,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_p95_ms": 0.0,
+      "eval_pass_rate": null
+    }
+  ],
+  "latest_run": {
+    "schema_version": "1.0",
+    "run_id": "run_20261128T132630Z",
+    "timestamp_utc": "2026-11-28T13:26:30.750323+00:00",
+    "git": {
+      "commit": "b7a8e6b585b6549d97049d140bf90442af0e2199",
+      "short_commit": "b7a8e6b58",
+      "branch": "main",
+      "dirty": true
+    },
+    "environment": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python_version": "3.12.10",
+      "runner": "scripts/run_telemetry.py"
+    },
+    "config": {
+      "mode": "benchmark",
+      "suite": "baseline",
+      "strict": false,
+      "project_count": 39
+    },
+    "audits": [
+      {
+        "name": "audit_lessons",
+        "command": "scripts/audit_lessons.py",
+        "status": "pass",
+        "exit_code": 0,
+        "duration_ms": 406,
+        "summary": "audit_lessons.py \u2014 542 lesson(s) checked, 0 issue(s)",
+        "error_trace": null
+      },
+      {
+        "name": "audit_certifications",
+        "command": "scripts/audit_certifications.py",
+        "status": "pass",
+        "exit_code": 0,
+        "duration_ms": 281,
+        "summary": "audit_certifications.py - 67 lesson(s), 12 assessment(s), 505 assessment question(s), 0 issue(s)",
+        "error_trace": null
+      },
+      {
+        "name": "check_readme_counts",
+        "command": "scripts/check_readme_counts.py",
+        "status": "pass",
+        "exit_code": 0,
+        "duration_ms": 922,
+        "summary": "Book volume tables match book/volumes.json.",
+        "error_trace": null
+      }
+    ],
+    "projects": [
+      {
+        "id": "agent-budget-planner",
+        "title": "Agent Budget Planner",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 672,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-estimate-cost",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-reserve-capacity",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-settle-and-release",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 109,
+            "error_trace": null
+          },
+          {
+            "id": "04-schedule-under-deadlines",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 12,
+            "skipped_tests": 0,
+            "duration_ms": 313,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "agent-trace-debugger",
+        "title": "Agent Trace Debugger",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 985,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-parse",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 188,
+            "error_trace": null
+          },
+          {
+            "id": "02-tree",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "03-timing",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "04-timeline",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 12,
+            "skipped_tests": 0,
+            "duration_ms": 391,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "binary-inspector",
+        "title": "Binary Inspector",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 1359,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-headers",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 17,
+            "skipped_tests": 0,
+            "duration_ms": 109,
+            "error_trace": null
+          },
+          {
+            "id": "02-layout",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 14,
+            "skipped_tests": 0,
+            "duration_ms": 110,
+            "error_trace": null
+          },
+          {
+            "id": "03-symbols",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 15,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "04-linkage",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 17,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "05-discovery",
+            "number": 5,
+            "language": "python",
+            "status": "pass",
+            "tests": 14,
+            "skipped_tests": 0,
+            "duration_ms": 156,
+            "error_trace": null
+          },
+          {
+            "id": "06-report",
+            "number": 6,
+            "language": "python",
+            "status": "pass",
+            "tests": 14,
+            "skipped_tests": 0,
+            "duration_ms": 734,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "bookmark-path-organizer",
+        "title": "Bookmark Path Organizer",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 765,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-import-hierarchy",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 187,
+            "error_trace": null
+          },
+          {
+            "id": "02-explain-duplicates",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 188,
+            "error_trace": null
+          },
+          {
+            "id": "03-rank-reading-path",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "04-export-progress",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 187,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "calendar-focus-planner",
+        "title": "Calendar Focus Planner",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 937,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-read-calendar",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 9,
+            "skipped_tests": 0,
+            "duration_ms": 218,
+            "error_trace": null
+          },
+          {
+            "id": "02-compute-free-time",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 204,
+            "error_trace": null
+          },
+          {
+            "id": "03-place-tasks",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 218,
+            "error_trace": null
+          },
+          {
+            "id": "04-export-proposals",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 297,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "catalog-record-linker",
+        "title": "Catalog Record Linker",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 515,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-import",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-candidates",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-decisions",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 140,
+            "error_trace": null
+          },
+          {
+            "id": "04-export",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "chart-storyboard-builder",
+        "title": "Chart Storyboard Builder",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 500,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-roles",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-aggregate",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-annotations",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "04-publish",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "community-learning-path-finder",
+        "title": "Community Learning Path Finder",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 500,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-catalog",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-closure",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-rank",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "04-progress",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "csv-repair-workbench",
+        "title": "CSV Repair Workbench",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 516,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-profile",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-rules",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-preview",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "04-export",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 141,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "database-migration-rehearsal",
+        "title": "Database Migration Rehearsal",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 657,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-snapshot",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 172,
+            "error_trace": null
+          },
+          {
+            "id": "02-migration",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 156,
+            "error_trace": null
+          },
+          {
+            "id": "03-rollback",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 157,
+            "error_trace": null
+          },
+          {
+            "id": "04-receipt",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 172,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "dataset-contract-gate",
+        "title": "Dataset Contract Gate",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 688,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-validate-contract",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 7,
+            "skipped_tests": 0,
+            "duration_ms": 141,
+            "error_trace": null
+          },
+          {
+            "id": "02-check-records",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 8,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-check-uniqueness",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "04-quarantine-and-gate",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 297,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "dataset-split-auditor",
+        "title": "Dataset Split Auditor",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 563,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-fingerprint-records",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 110,
+            "error_trace": null
+          },
+          {
+            "id": "02-audit-leakage",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-split-groups",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 109,
+            "error_trace": null
+          },
+          {
+            "id": "04-report-distribution",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 10,
+            "skipped_tests": 0,
+            "duration_ms": 219,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "decision-tradeoff-explorer",
+        "title": "Decision Tradeoff Explorer",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 828,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-declare-evidence",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 8,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "02-normalize-and-score",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 8,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "03-sweep-preferences",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "04-export-board",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 219,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "diagram-reading-companion",
+        "title": "Diagram Reading Companion",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 797,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-load-diagram",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 7,
+            "skipped_tests": 0,
+            "duration_ms": 219,
+            "error_trace": null
+          },
+          {
+            "id": "02-analyze-graph",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 187,
+            "error_trace": null
+          },
+          {
+            "id": "03-review-explanations",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "04-export-walkthrough",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 188,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "doc-qa-with-citations",
+        "title": "Document QA With Citations and LangChain",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 594,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-documents",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-retrieval",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 110,
+            "error_trace": null
+          },
+          {
+            "id": "03-answer",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "04-adapter",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 10,
+            "skipped_tests": 0,
+            "duration_ms": 234,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "document-extraction-desk",
+        "title": "Document Extraction Review Desk",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 625,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-define-fields",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-retain-source-spans",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-review-and-approve",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 9,
+            "skipped_tests": 0,
+            "duration_ms": 141,
+            "error_trace": null
+          },
+          {
+            "id": "04-export-review-desk",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 234,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "field-notes-map-builder",
+        "title": "Field Notes Map Builder",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 859,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-import-observations",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 234,
+            "error_trace": null
+          },
+          {
+            "id": "02-distance-groups",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "03-review-groups",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 219,
+            "error_trace": null
+          },
+          {
+            "id": "04-export-geojson",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "glossary-hovercard-publisher",
+        "title": "Glossary Hovercard Publisher",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 812,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-validate-glossary",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 219,
+            "error_trace": null
+          },
+          {
+            "id": "02-match-text",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "03-accessible-definitions",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 7,
+            "skipped_tests": 0,
+            "duration_ms": 187,
+            "error_trace": null
+          },
+          {
+            "id": "04-publish-bundle",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "infrastructure-plan-explainer",
+        "title": "Infrastructure Plan Explainer",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 531,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-load",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 140,
+            "error_trace": null
+          },
+          {
+            "id": "02-actions",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-dependencies",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 141,
+            "error_trace": null
+          },
+          {
+            "id": "04-brief",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "json-schema-output-guard",
+        "title": "JSON Schema Output Guard",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 938,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-parse-json",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "02-validate-types",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 219,
+            "error_trace": null
+          },
+          {
+            "id": "03-constraints",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 8,
+            "skipped_tests": 0,
+            "duration_ms": 219,
+            "error_trace": null
+          },
+          {
+            "id": "04-bounded-repair",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 12,
+            "skipped_tests": 0,
+            "duration_ms": 297,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "local-model-eval-harness",
+        "title": "Local Model Evaluation Harness",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 610,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-validate-predictions",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 110,
+            "error_trace": null
+          },
+          {
+            "id": "02-measure-accuracy",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-measure-calibration",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 109,
+            "error_trace": null
+          },
+          {
+            "id": "04-publish-scorecard",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 10,
+            "skipped_tests": 0,
+            "duration_ms": 266,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "meeting-notes-to-actions",
+        "title": "Meeting Notes to Actions",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 609,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-parse-lines",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 109,
+            "error_trace": null
+          },
+          {
+            "id": "02-validate-commitments",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 9,
+            "skipped_tests": 0,
+            "duration_ms": 141,
+            "error_trace": null
+          },
+          {
+            "id": "03-deduplicate-actions",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "04-publish-checklist",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 17,
+            "skipped_tests": 0,
+            "duration_ms": 234,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "multi-agent-code-review-panel",
+        "title": "Multi-Agent Code Review Panel",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 1328,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-evidence",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "02-agreement",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "03-budgets",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 7,
+            "skipped_tests": 0,
+            "duration_ms": 219,
+            "error_trace": null
+          },
+          {
+            "id": "04-evaluate",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 11,
+            "skipped_tests": 0,
+            "duration_ms": 703,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "plain-language-rewrite-desk",
+        "title": "Plain Language Rewrite Desk",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 828,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-record-facts",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "02-propose-rewrites",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "03-compare-facts",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 187,
+            "error_trace": null
+          },
+          {
+            "id": "04-accepted-export",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 235,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "prompt-regression-tester",
+        "title": "Prompt Regression Tester",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 469,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-validate-cases",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-score-recordings",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 110,
+            "error_trace": null
+          },
+          {
+            "id": "03-pair-revisions",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "04-gate-releases",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 9,
+            "skipped_tests": 0,
+            "duration_ms": 109,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "report-judge",
+        "title": "Report Judge",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 484,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-claims",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-support",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 8,
+            "skipped_tests": 0,
+            "duration_ms": 109,
+            "error_trace": null
+          },
+          {
+            "id": "03-metrics",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 8,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "04-compare",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 7,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "retrieval-evaluation-lab",
+        "title": "Retrieval Evaluation Lab",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 500,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-validate-rankings",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-precision-and-recall",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-rank-sensitive-metrics",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "04-compare-systems",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "self-improving-skill-loop",
+        "title": "Self-Improving Skill Loop",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 469,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-dataset",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 8,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-skill",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 110,
+            "error_trace": null
+          },
+          {
+            "id": "03-propose",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 109,
+            "error_trace": null
+          },
+          {
+            "id": "04-promotion",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 7,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "sensitive-text-redaction-gate",
+        "title": "Sensitive Text Redaction Gate",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 750,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-detect-spans",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 10,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "02-merge-overlaps",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 7,
+            "skipped_tests": 0,
+            "duration_ms": 109,
+            "error_trace": null
+          },
+          {
+            "id": "03-redact-text",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 141,
+            "error_trace": null
+          },
+          {
+            "id": "04-export-safe-records",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 7,
+            "skipped_tests": 0,
+            "duration_ms": 297,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "service-ownership-navigator",
+        "title": "Service Ownership Navigator",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 797,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-load-evidence",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "02-resolve-paths",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "03-check-runbooks",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "04-export-handoff",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 188,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "skill-router",
+        "title": "Skill Router",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 828,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-catalog",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "02-score",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 10,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "03-dependencies",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 204,
+            "error_trace": null
+          },
+          {
+            "id": "04-route",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 8,
+            "skipped_tests": 0,
+            "duration_ms": 218,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "subtitle-localization-desk",
+        "title": "Subtitle Localization Desk",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 515,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-cues",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-glossary",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-reading-budget",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 140,
+            "error_trace": null
+          },
+          {
+            "id": "04-review-export",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "support-agent-with-google-adk",
+        "title": "Support Agent With Google ADK",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 468,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-intake",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 109,
+            "error_trace": null
+          },
+          {
+            "id": "02-routing",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-handoff",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 109,
+            "error_trace": null
+          },
+          {
+            "id": "04-adk-adapter",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 10,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "tool-contract-migration-checker",
+        "title": "Tool Contract Migration Checker",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 750,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-load-contracts-and-calls",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 8,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-classify-schema-changes",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 18,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "03-generate-and-replay-counterexamples",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 14,
+            "skipped_tests": 0,
+            "duration_ms": 140,
+            "error_trace": null
+          },
+          {
+            "id": "04-export-fixtures-and-ci-gate",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 7,
+            "skipped_tests": 0,
+            "duration_ms": 360,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "typed-workflow-agent-with-mastra",
+        "title": "Typed Workflow Agent with Mastra",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 813,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-contracts",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 188,
+            "error_trace": null
+          },
+          {
+            "id": "02-plan",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "03-runtime",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "04-framework-boundary",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 219,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "ui-string-localization-workbench",
+        "title": "UI String Localization Workbench",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 782,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-catalog-contract",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 204,
+            "error_trace": null
+          },
+          {
+            "id": "02-recorded-proposals",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 187,
+            "error_trace": null
+          },
+          {
+            "id": "03-message-preview",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 188,
+            "error_trace": null
+          },
+          {
+            "id": "04-approved-catalog",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "vocabulary-autocomplete-pad",
+        "title": "Vocabulary Autocomplete Pad",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 797,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-count-histories",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 204,
+            "error_trace": null
+          },
+          {
+            "id": "02-rank-candidates",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "03-accept-suggestions",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 187,
+            "error_trace": null
+          },
+          {
+            "id": "04-portable-model",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "workflow-hooks",
+        "title": "Self-Correcting Workflow Hooks",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 812,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-corrections",
+            "number": 1,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "02-consolidate",
+            "number": 2,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 9,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "03-policy",
+            "number": 3,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          },
+          {
+            "id": "04-durability",
+            "number": 4,
+            "language": "typescript",
+            "status": "pass",
+            "tests": 6,
+            "skipped_tests": 0,
+            "duration_ms": 203,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      },
+      {
+        "id": "workshop-materials-planner",
+        "title": "Workshop Materials Planner",
+        "mode": "solution",
+        "status": "pass",
+        "duration_ms": 515,
+        "all_stages_passed": true,
+        "stages": [
+          {
+            "id": "01-model",
+            "number": 1,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "02-scale",
+            "number": 2,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 140,
+            "error_trace": null
+          },
+          {
+            "id": "03-shortages",
+            "number": 3,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          },
+          {
+            "id": "04-scenarios",
+            "number": 4,
+            "language": "python",
+            "status": "pass",
+            "tests": 5,
+            "skipped_tests": 0,
+            "duration_ms": 125,
+            "error_trace": null
+          }
+        ],
+        "error_trace": null
+      }
+    ],
+    "summary": {
+      "overall_status": "pass",
+      "total_duration_ms": 34203,
+      "audits_total": 3,
+      "audits_passed": 3,
+      "audits_failed": 0,
+      "projects_total": 39,
+      "projects_passed": 39,
+      "projects_failed": 0,
+      "stages_total": 158,
+      "stages_passed": 158,
+      "stages_failed": 0,
+      "stages_skipped": 0,
+      "tests_total": 1067,
+      "eval_suites_total": 3,
+      "eval_suites_passed": 3,
+      "pass_rate": 100.0
+    },
+    "llm_telemetry": {
+      "enabled": true,
+      "provider": "local-deterministic-eval",
+      "model": "agent-eval-reliability-v1",
+      "prompt_tokens": 6295,
+      "completion_tokens": 1108,
+      "total_tokens": 7403,
+      "estimated_cost_usd": 0.016091,
+      "latency_p50_ms": 17.4,
+      "latency_p95_ms": 94.45,
+      "eval_pass_rate": 100.0,
+      "eval_suites": [
+        {
+          "suite": "01-deterministic-evals",
+          "track": "agent-eval-reliability",
+          "status": "pass",
+          "cases_total": 6,
+          "cases_passed": 6,
+          "pass_rate": 100.0,
+          "prompt_tokens": 1820,
+          "completion_tokens": 313,
+          "total_tokens": 2133,
+          "estimated_cost_usd": 0.004608,
+          "latency_p50_ms": 17.35,
+          "latency_p95_ms": 26.67,
+          "duration_ms": 1,
+          "unit_tests_status": "pass",
+          "unit_tests_passed": 5
+        },
+        {
+          "suite": "02-trace-latency-budgets",
+          "track": "agent-eval-reliability",
+          "status": "pass",
+          "cases_total": 4,
+          "cases_passed": 4,
+          "pass_rate": 100.0,
+          "prompt_tokens": 2740,
+          "completion_tokens": 635,
+          "total_tokens": 3375,
+          "estimated_cost_usd": 0.00792,
+          "latency_p50_ms": 78.5,
+          "latency_p95_ms": 94.45,
+          "duration_ms": 1,
+          "unit_tests_status": "pass",
+          "unit_tests_passed": 5
+        },
+        {
+          "suite": "03-guardrail-failure-eval",
+          "track": "agent-eval-reliability",
+          "status": "pass",
+          "cases_total": 5,
+          "cases_passed": 5,
+          "pass_rate": 100.0,
+          "prompt_tokens": 1735,
+          "completion_tokens": 160,
+          "total_tokens": 1895,
+          "estimated_cost_usd": 0.003563,
+          "latency_p50_ms": 17.4,
+          "latency_p95_ms": 21.52,
+          "duration_ms": 1,
+          "unit_tests_status": "pass",
+          "unit_tests_passed": 5
+        }
+      ],
+      "note": null
+    }
+  }
+}

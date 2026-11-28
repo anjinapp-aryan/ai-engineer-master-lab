@@ -16,7 +16,9 @@ export function HeaderBar({
   onSyncUpstream,
   onRefreshAll,
 }: HeaderBarProps) {
-  const connected = Boolean(health && health.status === 'ok' && !healthError);
+  const isSnapshot = health?.status === 'snapshot';
+  const connected = Boolean(health && (health.status === 'ok' || isSnapshot) && !healthError);
+  const canExecute = Boolean(health && health.status === 'ok' && !healthError);
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
@@ -30,28 +32,44 @@ export function HeaderBar({
               AI Engineer Master Lab
             </h1>
             <p className="text-xs text-slate-400">
-              Local-First Control Plane · Curriculum, Progress &amp; Telemetry
+              {isSnapshot
+                ? 'Static Snapshot Deployment · Curriculum, Progress & Telemetry'
+                : 'Local-First Control Plane · Curriculum, Progress & Telemetry'}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* Live backend connection indicator */}
+          {/* Live backend / snapshot connection indicator */}
           <div
             className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${
-              connected
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                : 'border-rose-500/30 bg-rose-500/10 text-rose-300'
+              isSnapshot
+                ? 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300'
+                : connected
+                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                  : 'border-rose-500/30 bg-rose-500/10 text-rose-300'
             }`}
-            title={health ? health.repo_root : healthError ?? 'Checking backend'}
+            title={
+              isSnapshot
+                ? `Snapshot exported ${health?.generated_at ?? ''}`
+                : health
+                  ? health.repo_root
+                  : healthError ?? 'Checking backend'
+            }
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                connected ? 'animate-pulse bg-emerald-400' : 'bg-rose-400'
+                isSnapshot
+                  ? 'bg-indigo-400'
+                  : connected
+                    ? 'animate-pulse bg-emerald-400'
+                    : 'bg-rose-400'
               }`}
             />
             <Activity className="h-3.5 w-3.5" />
-            <span>{connected ? 'API Online (:8000)' : 'API Offline'}</span>
+            <span>
+              {isSnapshot ? 'Snapshot Mode (Read-Only)' : connected ? 'API Online (:8000)' : 'API Offline'}
+            </span>
           </div>
 
           {/* Git branch & commit badge */}
@@ -81,8 +99,9 @@ export function HeaderBar({
 
           <button
             type="button"
-            disabled={isBusy || !connected}
+            disabled={isBusy || !canExecute}
             onClick={onSyncUpstream}
+            title={isSnapshot ? "Local Runner Only — run 'make dashboard' locally" : 'Sync fork with upstream/main'}
             className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/40 bg-indigo-600/20 px-3 py-1.5 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-600/30 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isBusy ? 'animate-spin' : ''}`} />

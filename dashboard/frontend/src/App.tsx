@@ -160,6 +160,7 @@ export function App() {
           activeJob={activeJob}
           logs={logs}
           isRunning={isRunning}
+          isReadOnly={health?.status === 'snapshot'}
           onExecute={(t) => void handleExecute(t)}
           onClearLogs={() => setLogs([])}
         />

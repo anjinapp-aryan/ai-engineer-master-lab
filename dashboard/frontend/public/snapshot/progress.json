@@ -1,0 +1,514 @@
+{
+  "learning_file_present": false,
+  "learning_file_path": "LEARNING.md",
+  "mission": null,
+  "placement": {},
+  "checklists": [],
+  "checklist_completed": 0,
+  "checklist_total": 0,
+  "learning_path": [],
+  "progress_log": [],
+  "roadmap_phases": [
+    {
+      "phase": "Phase 0",
+      "title": "Setup & Tooling",
+      "status": "complete",
+      "lessons_total": 13,
+      "lessons_complete": 13,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 1",
+      "title": "Math Foundations",
+      "status": "complete",
+      "lessons_total": 22,
+      "lessons_complete": 22,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 2",
+      "title": "ML Fundamentals",
+      "status": "complete",
+      "lessons_total": 21,
+      "lessons_complete": 21,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 3",
+      "title": "Deep Learning Core",
+      "status": "complete",
+      "lessons_total": 13,
+      "lessons_complete": 13,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 4",
+      "title": "Computer Vision",
+      "status": "complete",
+      "lessons_total": 28,
+      "lessons_complete": 28,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 5",
+      "title": "NLP \u2014 Foundations to Advanced",
+      "status": "complete",
+      "lessons_total": 29,
+      "lessons_complete": 29,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 6",
+      "title": "Speech & Audio",
+      "status": "complete",
+      "lessons_total": 17,
+      "lessons_complete": 17,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 7",
+      "title": "Transformers Deep Dive",
+      "status": "complete",
+      "lessons_total": 16,
+      "lessons_complete": 16,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 8",
+      "title": "Generative AI",
+      "status": "complete",
+      "lessons_total": 15,
+      "lessons_complete": 15,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 9",
+      "title": "Reinforcement Learning",
+      "status": "complete",
+      "lessons_total": 12,
+      "lessons_complete": 12,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 10",
+      "title": "LLMs from Scratch",
+      "status": "complete",
+      "lessons_total": 24,
+      "lessons_complete": 24,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 11",
+      "title": "LLM Engineering",
+      "status": "complete",
+      "lessons_total": 17,
+      "lessons_complete": 17,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 12",
+      "title": "Multimodal AI",
+      "status": "complete",
+      "lessons_total": 25,
+      "lessons_complete": 25,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 13",
+      "title": "Tools & Protocols",
+      "status": "complete",
+      "lessons_total": 45,
+      "lessons_complete": 45,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 14",
+      "title": "Agent Engineering",
+      "status": "complete",
+      "lessons_total": 54,
+      "lessons_complete": 54,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 15",
+      "title": "Autonomous Systems",
+      "status": "complete",
+      "lessons_total": 22,
+      "lessons_complete": 22,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 16",
+      "title": "Multi-Agent & Swarms",
+      "status": "complete",
+      "lessons_total": 25,
+      "lessons_complete": 25,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 17",
+      "title": "Infrastructure & Production",
+      "status": "complete",
+      "lessons_total": 29,
+      "lessons_complete": 29,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 18",
+      "title": "Ethics, Safety & Alignment",
+      "status": "complete",
+      "lessons_total": 30,
+      "lessons_complete": 30,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    },
+    {
+      "phase": "Phase 19",
+      "title": "Capstone Projects",
+      "status": "complete",
+      "lessons_total": 85,
+      "lessons_complete": 85,
+      "lessons_in_progress": 0,
+      "lessons_planned": 0
+    }
+  ],
+  "roadmap_summary": {
+    "total": 542,
+    "complete": 542,
+    "in_progress": 0,
+    "planned": 0
+  },
+  "latest_run_id": "run_20261128T132630Z",
+  "project_stage_completions": [
+    {
+      "project_id": "agent-budget-planner",
+      "title": "Agent Budget Planner",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "agent-trace-debugger",
+      "title": "Agent Trace Debugger",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "binary-inspector",
+      "title": "Binary Inspector",
+      "latest_status": "pass",
+      "stages_passed": 6,
+      "stages_total": 6,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "bookmark-path-organizer",
+      "title": "Bookmark Path Organizer",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "calendar-focus-planner",
+      "title": "Calendar Focus Planner",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "catalog-record-linker",
+      "title": "Catalog Record Linker",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "chart-storyboard-builder",
+      "title": "Chart Storyboard Builder",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "community-learning-path-finder",
+      "title": "Community Learning Path Finder",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "csv-repair-workbench",
+      "title": "CSV Repair Workbench",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "database-migration-rehearsal",
+      "title": "Database Migration Rehearsal",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "dataset-contract-gate",
+      "title": "Dataset Contract Gate",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "dataset-split-auditor",
+      "title": "Dataset Split Auditor",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "decision-tradeoff-explorer",
+      "title": "Decision Tradeoff Explorer",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "diagram-reading-companion",
+      "title": "Diagram Reading Companion",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "doc-qa-with-citations",
+      "title": "Document QA With Citations and LangChain",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "document-extraction-desk",
+      "title": "Document Extraction Review Desk",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "field-notes-map-builder",
+      "title": "Field Notes Map Builder",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "glossary-hovercard-publisher",
+      "title": "Glossary Hovercard Publisher",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "infrastructure-plan-explainer",
+      "title": "Infrastructure Plan Explainer",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "json-schema-output-guard",
+      "title": "JSON Schema Output Guard",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "local-model-eval-harness",
+      "title": "Local Model Evaluation Harness",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "meeting-notes-to-actions",
+      "title": "Meeting Notes to Actions",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "multi-agent-code-review-panel",
+      "title": "Multi-Agent Code Review Panel",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "plain-language-rewrite-desk",
+      "title": "Plain Language Rewrite Desk",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "prompt-regression-tester",
+      "title": "Prompt Regression Tester",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "report-judge",
+      "title": "Report Judge",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "retrieval-evaluation-lab",
+      "title": "Retrieval Evaluation Lab",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "self-improving-skill-loop",
+      "title": "Self-Improving Skill Loop",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "sensitive-text-redaction-gate",
+      "title": "Sensitive Text Redaction Gate",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "service-ownership-navigator",
+      "title": "Service Ownership Navigator",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "skill-router",
+      "title": "Skill Router",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "subtitle-localization-desk",
+      "title": "Subtitle Localization Desk",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "support-agent-with-google-adk",
+      "title": "Support Agent With Google ADK",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "tool-contract-migration-checker",
+      "title": "Tool Contract Migration Checker",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "typed-workflow-agent-with-mastra",
+      "title": "Typed Workflow Agent with Mastra",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "ui-string-localization-workbench",
+      "title": "UI String Localization Workbench",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "vocabulary-autocomplete-pad",
+      "title": "Vocabulary Autocomplete Pad",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "workflow-hooks",
+      "title": "Self-Correcting Workflow Hooks",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    },
+    {
+      "project_id": "workshop-materials-planner",
+      "title": "Workshop Materials Planner",
+      "latest_status": "pass",
+      "stages_passed": 4,
+      "stages_total": 4,
+      "completion_pct": 100.0
+    }
+  ]
+}

@@ -28,6 +28,7 @@ interface TelemetryHubProps {
   activeJob: RunnerJobStatus | null;
   logs: string[];
   isRunning: boolean;
+  isReadOnly: boolean;
   onExecute: (target: RunnerTarget) => void;
   onClearLogs: () => void;
 }
@@ -52,6 +53,7 @@ export function TelemetryHub({
   activeJob,
   logs,
   isRunning,
+  isReadOnly,
   onExecute,
   onClearLogs,
 }: TelemetryHubProps) {
@@ -110,10 +112,10 @@ export function TelemetryHub({
         </div>
 
         {/* Action buttons */}
-        <div className="mt-4 flex flex-wrap gap-2.5">
+        <div className="mt-4 flex flex-wrap items-center gap-2.5">
           <button
             type="button"
-            disabled={isRunning}
+            disabled={isRunning || isReadOnly}
             onClick={() => onExecute('test')}
             className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25 disabled:cursor-not-allowed disabled:opacity-50"
           >
@@ -123,7 +125,7 @@ export function TelemetryHub({
 
           <button
             type="button"
-            disabled={isRunning}
+            disabled={isRunning || isReadOnly}
             onClick={() => onExecute('test-strict')}
             className="inline-flex items-center gap-2 rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3.5 py-2 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-500/25 disabled:cursor-not-allowed disabled:opacity-50"
           >
@@ -133,13 +135,19 @@ export function TelemetryHub({
 
           <button
             type="button"
-            disabled={isRunning}
+            disabled={isRunning || isReadOnly}
             onClick={() => onExecute('benchmark')}
             className="inline-flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/25 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span>Run Telemetry (make benchmark)</span>
           </button>
+
+          {isReadOnly && (
+            <span className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-[11px] text-indigo-200">
+              Local Runner Only — run <code className="font-mono">make dashboard</code> locally for live SSE execution
+            </span>
+          )}
         </div>
 
         {/* Terminal Window */}
@@ -332,11 +340,12 @@ export function TelemetryHub({
               <div className="flex items-center gap-1.5 text-[10px]">
                 <select
                   aria-label="Base run"
+                  disabled={isReadOnly}
                   value={baseRunId || comparison.base_run?.run_id || ''}
                   onChange={(e) =>
                     onCompareChange(e.target.value, targetRunId || comparison.target_run?.run_id || '')
                   }
-                  className="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 font-mono text-slate-200"
+                  className="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 font-mono text-slate-200 disabled:opacity-60"
                 >
                   {runs.map((r) => (
                     <option key={`base-${r.run_id}`} value={r.run_id}>
@@ -347,11 +356,12 @@ export function TelemetryHub({
                 <span className="text-slate-500">→</span>
                 <select
                   aria-label="Target run"
+                  disabled={isReadOnly}
                   value={targetRunId || comparison.target_run?.run_id || ''}
                   onChange={(e) =>
                     onCompareChange(baseRunId || comparison.base_run?.run_id || '', e.target.value)
                   }
-                  className="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 font-mono text-slate-200"
+                  className="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 font-mono text-slate-200 disabled:opacity-60"
                 >
                   {runs.map((r) => (
                     <option key={`target-${r.run_id}`} value={r.run_id}>

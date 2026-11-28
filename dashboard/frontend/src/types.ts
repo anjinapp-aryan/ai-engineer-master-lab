@@ -1,6 +1,8 @@
 export interface HealthResponse {
   status: string;
+  mode?: 'live' | 'snapshot';
   repo_root: string;
+  generated_at?: string;
   git_commit: string | null;
   git_branch: string | null;
   git_dirty: boolean;
