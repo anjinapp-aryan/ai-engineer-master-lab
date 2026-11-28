@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "rubric_name": "agentic-rag-triad",
+  "min_context_relevance": 0.6,
+  "min_faithfulness": 0.7,
+  "min_answer_correctness": 0.8
+}

@@ -1,0 +1,53 @@
+name: Dashboard & Custom Tracks CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-and-snapshot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dashboard backend dependencies
+        run: python3 -m pip install -r dashboard/requirements.txt
+
+      - name: Run strict repository and custom-track verification
+        run: make test-strict
+
+      - name: Run dashboard backend unit tests
+        run: python3 -m unittest discover -s dashboard/backend/tests -v
+
+      - name: Install and build dashboard frontend
+        run: |
+          npm --prefix dashboard/frontend install --no-audit --no-fund
+          npm --prefix dashboard/frontend run build
+
+      - name: Generate static dashboard snapshots
+        if: success()
+        run: make snapshot
+
+      - name: Upload dashboard snapshot and dist artifacts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-snapshot-and-dist
+          path: |
+            dashboard/frontend/public/snapshot/
+            dashboard/frontend/dist/
+          retention-days: 14

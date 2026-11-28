@@ -1,7 +1,24 @@
 {
   "runs_dir": "learning-artifacts/runs",
-  "total_runs": 2,
+  "total_runs": 3,
   "runs": [
+    {
+      "run_id": "run_20261128T161714Z",
+      "file": "run_20261128T161714Z.json",
+      "timestamp_utc": "2026-11-28T16:17:14.941951+00:00",
+      "git_commit": "98149db26",
+      "mode": "benchmark",
+      "suite": "baseline",
+      "overall_status": "pass",
+      "pass_rate": 100.0,
+      "total_duration_ms": 35188,
+      "stages_passed": 158,
+      "stages_total": 158,
+      "total_tokens": 11716,
+      "estimated_cost_usd": 0.024959,
+      "latency_p95_ms": 94.45,
+      "eval_pass_rate": 100.0
+    },
     {
       "run_id": "run_20261128T132630Z",
       "file": "run_20261128T132630Z.json",
@@ -39,11 +56,11 @@
   ],
   "latest_run": {
     "schema_version": "1.0",
-    "run_id": "run_20261128T132630Z",
-    "timestamp_utc": "2026-11-28T13:26:30.750323+00:00",
+    "run_id": "run_20261128T161714Z",
+    "timestamp_utc": "2026-11-28T16:17:14.941951+00:00",
     "git": {
-      "commit": "b7a8e6b585b6549d97049d140bf90442af0e2199",
-      "short_commit": "b7a8e6b58",
+      "commit": "98149db267a39cb2f64742edecd9dc276750d7e2",
+      "short_commit": "98149db26",
       "branch": "main",
       "dirty": true
     },
@@ -64,7 +81,7 @@
         "command": "scripts/audit_lessons.py",
         "status": "pass",
         "exit_code": 0,
-        "duration_ms": 406,
+        "duration_ms": 375,
         "summary": "audit_lessons.py \u2014 542 lesson(s) checked, 0 issue(s)",
         "error_trace": null
       },
@@ -73,7 +90,7 @@
         "command": "scripts/audit_certifications.py",
         "status": "pass",
         "exit_code": 0,
-        "duration_ms": 281,
+        "duration_ms": 313,
         "summary": "audit_certifications.py - 67 lesson(s), 12 assessment(s), 505 assessment question(s), 0 issue(s)",
         "error_trace": null
       },
@@ -93,7 +110,7 @@
         "title": "Agent Budget Planner",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 672,
+        "duration_ms": 657,
         "all_stages_passed": true,
         "stages": [
           {
@@ -123,7 +140,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 109,
+            "duration_ms": 110,
             "error_trace": null
           },
           {
@@ -133,7 +150,7 @@
             "status": "pass",
             "tests": 12,
             "skipped_tests": 0,
-            "duration_ms": 313,
+            "duration_ms": 297,
             "error_trace": null
           }
         ],
@@ -144,7 +161,7 @@
         "title": "Agent Trace Debugger",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 985,
+        "duration_ms": 1000,
         "all_stages_passed": true,
         "stages": [
           {
@@ -154,7 +171,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 188,
+            "duration_ms": 203,
             "error_trace": null
           },
           {
@@ -195,7 +212,7 @@
         "title": "Binary Inspector",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 1359,
+        "duration_ms": 1329,
         "all_stages_passed": true,
         "stages": [
           {
@@ -205,7 +222,7 @@
             "status": "pass",
             "tests": 17,
             "skipped_tests": 0,
-            "duration_ms": 109,
+            "duration_ms": 110,
             "error_trace": null
           },
           {
@@ -215,7 +232,7 @@
             "status": "pass",
             "tests": 14,
             "skipped_tests": 0,
-            "duration_ms": 110,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -225,7 +242,7 @@
             "status": "pass",
             "tests": 15,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 109,
             "error_trace": null
           },
           {
@@ -255,7 +272,7 @@
             "status": "pass",
             "tests": 14,
             "skipped_tests": 0,
-            "duration_ms": 734,
+            "duration_ms": 704,
             "error_trace": null
           }
         ],
@@ -266,7 +283,7 @@
         "title": "Bookmark Path Organizer",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 765,
+        "duration_ms": 782,
         "all_stages_passed": true,
         "stages": [
           {
@@ -276,7 +293,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 187,
+            "duration_ms": 203,
             "error_trace": null
           },
           {
@@ -306,7 +323,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 187,
+            "duration_ms": 188,
             "error_trace": null
           }
         ],
@@ -327,7 +344,7 @@
             "status": "pass",
             "tests": 9,
             "skipped_tests": 0,
-            "duration_ms": 218,
+            "duration_ms": 219,
             "error_trace": null
           },
           {
@@ -337,7 +354,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 204,
+            "duration_ms": 203,
             "error_trace": null
           },
           {
@@ -347,7 +364,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 218,
+            "duration_ms": 203,
             "error_trace": null
           },
           {
@@ -357,7 +374,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 297,
+            "duration_ms": 312,
             "error_trace": null
           }
         ],
@@ -368,7 +385,7 @@
         "title": "Catalog Record Linker",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 515,
+        "duration_ms": 500,
         "all_stages_passed": true,
         "stages": [
           {
@@ -398,7 +415,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 140,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -470,7 +487,7 @@
         "title": "Community Learning Path Finder",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 500,
+        "duration_ms": 515,
         "all_stages_passed": true,
         "stages": [
           {
@@ -510,7 +527,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 140,
             "error_trace": null
           }
         ],
@@ -521,7 +538,7 @@
         "title": "CSV Repair Workbench",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 516,
+        "duration_ms": 547,
         "all_stages_passed": true,
         "stages": [
           {
@@ -531,7 +548,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 140,
             "error_trace": null
           },
           {
@@ -541,7 +558,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 141,
             "error_trace": null
           },
           {
@@ -572,7 +589,7 @@
         "title": "Database Migration Rehearsal",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 657,
+        "duration_ms": 656,
         "all_stages_passed": true,
         "stages": [
           {
@@ -582,7 +599,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 172,
+            "duration_ms": 156,
             "error_trace": null
           },
           {
@@ -592,7 +609,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 156,
+            "duration_ms": 172,
             "error_trace": null
           },
           {
@@ -602,7 +619,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 157,
+            "duration_ms": 172,
             "error_trace": null
           },
           {
@@ -612,7 +629,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 172,
+            "duration_ms": 156,
             "error_trace": null
           }
         ],
@@ -623,7 +640,7 @@
         "title": "Dataset Contract Gate",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 688,
+        "duration_ms": 718,
         "all_stages_passed": true,
         "stages": [
           {
@@ -633,7 +650,7 @@
             "status": "pass",
             "tests": 7,
             "skipped_tests": 0,
-            "duration_ms": 141,
+            "duration_ms": 140,
             "error_trace": null
           },
           {
@@ -663,7 +680,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 297,
+            "duration_ms": 328,
             "error_trace": null
           }
         ],
@@ -674,7 +691,7 @@
         "title": "Dataset Split Auditor",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 563,
+        "duration_ms": 594,
         "all_stages_passed": true,
         "stages": [
           {
@@ -684,7 +701,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 110,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -704,7 +721,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 109,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -735,7 +752,7 @@
             "status": "pass",
             "tests": 8,
             "skipped_tests": 0,
-            "duration_ms": 203,
+            "duration_ms": 219,
             "error_trace": null
           },
           {
@@ -765,7 +782,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 219,
+            "duration_ms": 203,
             "error_trace": null
           }
         ],
@@ -776,7 +793,7 @@
         "title": "Diagram Reading Companion",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 797,
+        "duration_ms": 813,
         "all_stages_passed": true,
         "stages": [
           {
@@ -786,7 +803,7 @@
             "status": "pass",
             "tests": 7,
             "skipped_tests": 0,
-            "duration_ms": 219,
+            "duration_ms": 204,
             "error_trace": null
           },
           {
@@ -796,7 +813,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 187,
+            "duration_ms": 203,
             "error_trace": null
           },
           {
@@ -816,7 +833,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 188,
+            "duration_ms": 203,
             "error_trace": null
           }
         ],
@@ -827,7 +844,7 @@
         "title": "Document QA With Citations and LangChain",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 594,
+        "duration_ms": 657,
         "all_stages_passed": true,
         "stages": [
           {
@@ -837,7 +854,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 141,
             "error_trace": null
           },
           {
@@ -847,7 +864,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 110,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -857,7 +874,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 156,
             "error_trace": null
           },
           {
@@ -867,7 +884,7 @@
             "status": "pass",
             "tests": 10,
             "skipped_tests": 0,
-            "duration_ms": 234,
+            "duration_ms": 235,
             "error_trace": null
           }
         ],
@@ -878,7 +895,7 @@
         "title": "Document Extraction Review Desk",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 625,
+        "duration_ms": 672,
         "all_stages_passed": true,
         "stages": [
           {
@@ -888,7 +905,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 141,
             "error_trace": null
           },
           {
@@ -898,7 +915,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 140,
             "error_trace": null
           },
           {
@@ -918,7 +935,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 234,
+            "duration_ms": 250,
             "error_trace": null
           }
         ],
@@ -929,7 +946,7 @@
         "title": "Field Notes Map Builder",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 859,
+        "duration_ms": 875,
         "all_stages_passed": true,
         "stages": [
           {
@@ -939,7 +956,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 234,
+            "duration_ms": 219,
             "error_trace": null
           },
           {
@@ -949,7 +966,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 203,
+            "duration_ms": 218,
             "error_trace": null
           },
           {
@@ -959,7 +976,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 219,
+            "duration_ms": 235,
             "error_trace": null
           },
           {
@@ -980,7 +997,7 @@
         "title": "Glossary Hovercard Publisher",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 812,
+        "duration_ms": 844,
         "all_stages_passed": true,
         "stages": [
           {
@@ -990,7 +1007,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 219,
+            "duration_ms": 203,
             "error_trace": null
           },
           {
@@ -1010,7 +1027,7 @@
             "status": "pass",
             "tests": 7,
             "skipped_tests": 0,
-            "duration_ms": 187,
+            "duration_ms": 234,
             "error_trace": null
           },
           {
@@ -1020,7 +1037,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 203,
+            "duration_ms": 204,
             "error_trace": null
           }
         ],
@@ -1031,7 +1048,7 @@
         "title": "Infrastructure Plan Explainer",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 531,
+        "duration_ms": 547,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1041,7 +1058,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 140,
+            "duration_ms": 141,
             "error_trace": null
           },
           {
@@ -1061,7 +1078,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 141,
+            "duration_ms": 140,
             "error_trace": null
           },
           {
@@ -1071,7 +1088,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 141,
             "error_trace": null
           }
         ],
@@ -1082,7 +1099,7 @@
         "title": "JSON Schema Output Guard",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 938,
+        "duration_ms": 906,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1102,7 +1119,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 219,
+            "duration_ms": 203,
             "error_trace": null
           },
           {
@@ -1112,7 +1129,7 @@
             "status": "pass",
             "tests": 8,
             "skipped_tests": 0,
-            "duration_ms": 219,
+            "duration_ms": 204,
             "error_trace": null
           },
           {
@@ -1122,7 +1139,7 @@
             "status": "pass",
             "tests": 12,
             "skipped_tests": 0,
-            "duration_ms": 297,
+            "duration_ms": 296,
             "error_trace": null
           }
         ],
@@ -1133,7 +1150,7 @@
         "title": "Local Model Evaluation Harness",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 610,
+        "duration_ms": 640,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1143,7 +1160,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 110,
+            "duration_ms": 140,
             "error_trace": null
           },
           {
@@ -1163,7 +1180,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 109,
+            "duration_ms": 110,
             "error_trace": null
           },
           {
@@ -1173,7 +1190,7 @@
             "status": "pass",
             "tests": 10,
             "skipped_tests": 0,
-            "duration_ms": 266,
+            "duration_ms": 265,
             "error_trace": null
           }
         ],
@@ -1184,7 +1201,7 @@
         "title": "Meeting Notes to Actions",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 609,
+        "duration_ms": 625,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1194,7 +1211,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 109,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -1204,7 +1221,7 @@
             "status": "pass",
             "tests": 9,
             "skipped_tests": 0,
-            "duration_ms": 141,
+            "duration_ms": 140,
             "error_trace": null
           },
           {
@@ -1224,7 +1241,7 @@
             "status": "pass",
             "tests": 17,
             "skipped_tests": 0,
-            "duration_ms": 234,
+            "duration_ms": 235,
             "error_trace": null
           }
         ],
@@ -1235,7 +1252,7 @@
         "title": "Multi-Agent Code Review Panel",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 1328,
+        "duration_ms": 1313,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1255,7 +1272,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 203,
+            "duration_ms": 219,
             "error_trace": null
           },
           {
@@ -1275,7 +1292,7 @@
             "status": "pass",
             "tests": 11,
             "skipped_tests": 0,
-            "duration_ms": 703,
+            "duration_ms": 672,
             "error_trace": null
           }
         ],
@@ -1286,7 +1303,7 @@
         "title": "Plain Language Rewrite Desk",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 828,
+        "duration_ms": 797,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1316,7 +1333,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 187,
+            "duration_ms": 203,
             "error_trace": null
           },
           {
@@ -1326,7 +1343,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 235,
+            "duration_ms": 188,
             "error_trace": null
           }
         ],
@@ -1367,7 +1384,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 109,
             "error_trace": null
           },
           {
@@ -1377,7 +1394,7 @@
             "status": "pass",
             "tests": 9,
             "skipped_tests": 0,
-            "duration_ms": 109,
+            "duration_ms": 125,
             "error_trace": null
           }
         ],
@@ -1388,7 +1405,7 @@
         "title": "Report Judge",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 484,
+        "duration_ms": 485,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1408,7 +1425,7 @@
             "status": "pass",
             "tests": 8,
             "skipped_tests": 0,
-            "duration_ms": 109,
+            "duration_ms": 110,
             "error_trace": null
           },
           {
@@ -1459,7 +1476,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 140,
             "error_trace": null
           },
           {
@@ -1469,7 +1486,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 110,
             "error_trace": null
           },
           {
@@ -1490,7 +1507,7 @@
         "title": "Self-Improving Skill Loop",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 469,
+        "duration_ms": 485,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1500,7 +1517,7 @@
             "status": "pass",
             "tests": 8,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 110,
             "error_trace": null
           },
           {
@@ -1510,7 +1527,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 110,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -1520,7 +1537,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 109,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -1541,7 +1558,7 @@
         "title": "Sensitive Text Redaction Gate",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 750,
+        "duration_ms": 766,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1561,7 +1578,7 @@
             "status": "pass",
             "tests": 7,
             "skipped_tests": 0,
-            "duration_ms": 109,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -1571,7 +1588,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 141,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -1581,7 +1598,7 @@
             "status": "pass",
             "tests": 7,
             "skipped_tests": 0,
-            "duration_ms": 297,
+            "duration_ms": 313,
             "error_trace": null
           }
         ],
@@ -1592,7 +1609,7 @@
         "title": "Service Ownership Navigator",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 797,
+        "duration_ms": 828,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1612,7 +1629,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 203,
+            "duration_ms": 219,
             "error_trace": null
           },
           {
@@ -1632,7 +1649,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 188,
+            "duration_ms": 203,
             "error_trace": null
           }
         ],
@@ -1643,7 +1660,7 @@
         "title": "Skill Router",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 828,
+        "duration_ms": 812,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1653,7 +1670,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 203,
+            "duration_ms": 187,
             "error_trace": null
           },
           {
@@ -1663,7 +1680,7 @@
             "status": "pass",
             "tests": 10,
             "skipped_tests": 0,
-            "duration_ms": 203,
+            "duration_ms": 219,
             "error_trace": null
           },
           {
@@ -1673,7 +1690,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 204,
+            "duration_ms": 188,
             "error_trace": null
           },
           {
@@ -1694,7 +1711,7 @@
         "title": "Subtitle Localization Desk",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 515,
+        "duration_ms": 531,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1704,7 +1721,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 141,
             "error_trace": null
           },
           {
@@ -1714,7 +1731,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 140,
             "error_trace": null
           },
           {
@@ -1724,7 +1741,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 140,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -1745,7 +1762,7 @@
         "title": "Support Agent With Google ADK",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 468,
+        "duration_ms": 484,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1755,7 +1772,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 109,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -1765,7 +1782,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 109,
             "error_trace": null
           },
           {
@@ -1775,7 +1792,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 109,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -1796,7 +1813,7 @@
         "title": "Tool Contract Migration Checker",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 750,
+        "duration_ms": 704,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1826,7 +1843,7 @@
             "status": "pass",
             "tests": 14,
             "skipped_tests": 0,
-            "duration_ms": 140,
+            "duration_ms": 110,
             "error_trace": null
           },
           {
@@ -1836,7 +1853,7 @@
             "status": "pass",
             "tests": 7,
             "skipped_tests": 0,
-            "duration_ms": 360,
+            "duration_ms": 344,
             "error_trace": null
           }
         ],
@@ -1847,7 +1864,7 @@
         "title": "Typed Workflow Agent with Mastra",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 813,
+        "duration_ms": 828,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1857,7 +1874,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 188,
+            "duration_ms": 203,
             "error_trace": null
           },
           {
@@ -1898,7 +1915,7 @@
         "title": "UI String Localization Workbench",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 782,
+        "duration_ms": 797,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1918,7 +1935,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 187,
+            "duration_ms": 218,
             "error_trace": null
           },
           {
@@ -1938,7 +1955,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 203,
+            "duration_ms": 187,
             "error_trace": null
           }
         ],
@@ -1949,7 +1966,7 @@
         "title": "Vocabulary Autocomplete Pad",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 797,
+        "duration_ms": 812,
         "all_stages_passed": true,
         "stages": [
           {
@@ -1959,7 +1976,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 204,
+            "duration_ms": 218,
             "error_trace": null
           },
           {
@@ -1969,7 +1986,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 203,
+            "duration_ms": 188,
             "error_trace": null
           },
           {
@@ -1979,7 +1996,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 187,
+            "duration_ms": 203,
             "error_trace": null
           },
           {
@@ -2000,7 +2017,7 @@
         "title": "Self-Correcting Workflow Hooks",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 812,
+        "duration_ms": 828,
         "all_stages_passed": true,
         "stages": [
           {
@@ -2040,7 +2057,7 @@
             "status": "pass",
             "tests": 6,
             "skipped_tests": 0,
-            "duration_ms": 203,
+            "duration_ms": 219,
             "error_trace": null
           }
         ],
@@ -2051,7 +2068,7 @@
         "title": "Workshop Materials Planner",
         "mode": "solution",
         "status": "pass",
-        "duration_ms": 515,
+        "duration_ms": 516,
         "all_stages_passed": true,
         "stages": [
           {
@@ -2071,7 +2088,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 140,
+            "duration_ms": 125,
             "error_trace": null
           },
           {
@@ -2081,7 +2098,7 @@
             "status": "pass",
             "tests": 5,
             "skipped_tests": 0,
-            "duration_ms": 125,
+            "duration_ms": 141,
             "error_trace": null
           },
           {
@@ -2100,7 +2117,7 @@
     ],
     "summary": {
       "overall_status": "pass",
-      "total_duration_ms": 34203,
+      "total_duration_ms": 35188,
       "audits_total": 3,
       "audits_passed": 3,
       "audits_failed": 0,
@@ -2112,18 +2129,18 @@
       "stages_failed": 0,
       "stages_skipped": 0,
       "tests_total": 1067,
-      "eval_suites_total": 3,
-      "eval_suites_passed": 3,
+      "eval_suites_total": 5,
+      "eval_suites_passed": 5,
       "pass_rate": 100.0
     },
     "llm_telemetry": {
       "enabled": true,
       "provider": "local-deterministic-eval",
       "model": "agent-eval-reliability-v1",
-      "prompt_tokens": 6295,
-      "completion_tokens": 1108,
-      "total_tokens": 7403,
-      "estimated_cost_usd": 0.016091,
+      "prompt_tokens": 10075,
+      "completion_tokens": 1641,
+      "total_tokens": 11716,
+      "estimated_cost_usd": 0.024959,
       "latency_p50_ms": 17.4,
       "latency_p95_ms": 94.45,
       "eval_pass_rate": 100.0,
@@ -2176,6 +2193,40 @@
           "latency_p50_ms": 17.4,
           "latency_p95_ms": 21.52,
           "duration_ms": 1,
+          "unit_tests_status": "pass",
+          "unit_tests_passed": 5
+        },
+        {
+          "suite": "04-mcp-server-tools",
+          "track": "agent-eval-reliability",
+          "status": "pass",
+          "cases_total": 5,
+          "cases_passed": 5,
+          "pass_rate": 100.0,
+          "prompt_tokens": 1320,
+          "completion_tokens": 171,
+          "total_tokens": 1491,
+          "estimated_cost_usd": 0.003006,
+          "latency_p50_ms": 7.5,
+          "latency_p95_ms": 14.2,
+          "duration_ms": 1,
+          "unit_tests_status": "pass",
+          "unit_tests_passed": 5
+        },
+        {
+          "suite": "05-agentic-rag-evals",
+          "track": "agent-eval-reliability",
+          "status": "pass",
+          "cases_total": 4,
+          "cases_passed": 4,
+          "pass_rate": 100.0,
+          "prompt_tokens": 2460,
+          "completion_tokens": 362,
+          "total_tokens": 2822,
+          "estimated_cost_usd": 0.005862,
+          "latency_p50_ms": 28.85,
+          "latency_p95_ms": 34.3,
+          "duration_ms": 16,
           "unit_tests_status": "pass",
           "unit_tests_passed": 5
         }

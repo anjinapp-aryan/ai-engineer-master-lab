@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "policy_name": "mcp-tool-boundary-policy",
+  "window_seconds": 10.0,
+  "sandbox_mode": "workspace_contained",
+  "error_codes": ["UNKNOWN_TOOL", "INVALID_PARAMS", "RATE_LIMITED", "SANDBOX_VIOLATION"]
+}

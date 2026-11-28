@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-28T14:04:46.297140+00:00",
+  "generated_at": "2026-11-28T16:17:52.022177+00:00",
   "total_phases": 21,
-  "total_lessons": 545,
-  "total_estimated_minutes": 72810,
+  "total_lessons": 547,
+  "total_estimated_minutes": 72975,
   "sources": [
     "phases",
     "custom-tracks"
@@ -12294,8 +12294,8 @@
       "phase_number": null,
       "title": "Agent Eval Reliability",
       "source": "custom-tracks",
-      "lesson_count": 3,
-      "total_estimated_minutes": 210,
+      "lesson_count": 5,
+      "total_estimated_minutes": 375,
       "lessons": [
         {
           "slug": "01-deterministic-evals",
@@ -12352,6 +12352,50 @@
           "time_label": "~75 minutes",
           "hook": "Grade refusal precision, PII leakage prevention, and failure-taxonomy accuracy before shipping autonomous tools.",
           "doc_path": "custom-tracks/agent-eval-reliability/03-guardrail-failure-eval/docs/en.md",
+          "has_code": true,
+          "has_quiz": true,
+          "has_outputs": true
+        },
+        {
+          "slug": "04-mcp-server-tools",
+          "title": "MCP Server Tool Validation, Rate Limiting & Sandboxing",
+          "phase_slug": "agent-eval-reliability",
+          "source": "custom-tracks",
+          "lesson_type": "Build",
+          "languages": [
+            "Python"
+          ],
+          "prerequisites": [
+            "01-deterministic-evals",
+            "02-trace-latency-budgets",
+            "03-guardrail-failure-eval"
+          ],
+          "estimated_minutes": 75,
+          "time_label": "~75 minutes",
+          "hook": "Enforce strict input schemas, per-tool rate limits, and workspace path boundaries before exposing any MCP tool to an agent.",
+          "doc_path": "custom-tracks/agent-eval-reliability/04-mcp-server-tools/docs/en.md",
+          "has_code": true,
+          "has_quiz": true,
+          "has_outputs": true
+        },
+        {
+          "slug": "05-agentic-rag-evals",
+          "title": "Agentic RAG Evaluation Pipelines",
+          "phase_slug": "agent-eval-reliability",
+          "source": "custom-tracks",
+          "lesson_type": "Build (Capstone)",
+          "languages": [
+            "Python"
+          ],
+          "prerequisites": [
+            "01-deterministic-evals",
+            "02-trace-latency-budgets",
+            "04-mcp-server-tools"
+          ],
+          "estimated_minutes": 90,
+          "time_label": "~90 minutes",
+          "hook": "Score retrieval relevance, claim-level faithfulness, and answer correctness before shipping RAG agents.",
+          "doc_path": "custom-tracks/agent-eval-reliability/05-agentic-rag-evals/docs/en.md",
           "has_code": true,
           "has_quiz": true,
           "has_outputs": true

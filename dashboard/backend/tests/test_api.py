@@ -177,7 +177,10 @@ class DashboardApiTests(unittest.TestCase):
         tracks = {p["slug"]: p for p in data["phases"]}
         self.assertIn("agent-eval-reliability", tracks)
         track = tracks["agent-eval-reliability"]
-        self.assertEqual(track["lesson_count"], 3)
+        self.assertEqual(track["lesson_count"], 5)
+        slugs = [lesson["slug"] for lesson in track["lessons"]]
+        self.assertIn("04-mcp-server-tools", slugs)
+        self.assertIn("05-agentic-rag-evals", slugs)
         for lesson in track["lessons"]:
             self.assertTrue(lesson["has_code"])
             self.assertTrue(lesson["has_quiz"])

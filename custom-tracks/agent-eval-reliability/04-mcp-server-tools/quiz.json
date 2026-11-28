@@ -1,0 +1,78 @@
+{
+  "lesson": "04-mcp-server-tools",
+  "title": "MCP Server Tool Validation, Rate Limiting & Sandboxing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why must an MCP server validate tool arguments before executing any handler logic?",
+      "options": [
+        "Schema validation rejects malformed types and missing keys before touching state or files",
+        "Validation eliminates the need to authenticate local STDIO clients",
+        "Schema checking automatically compresses returned payloads to save tokens",
+        "MCP clients only send strongly typed binary protobuf payloads"
+      ],
+      "correct": 0,
+      "explanation": "Validating parameters at the boundary catches type mismatches and missing fields before side effects or expensive work occur."
+    },
+    {
+      "stage": "check",
+      "question": "In Python, why must validate_schema explicitly reject isinstance(val, bool) when expecting int?",
+      "options": [
+        "Because bool is a subclass of int, so isinstance(True, int) evaluates to True",
+        "Because Python converts booleans into strings inside dictionaries",
+        "Because bool values always raise TypeError when compared to zero",
+        "Because JSON deserializes integers as booleans by default"
+      ],
+      "correct": 0,
+      "explanation": "In Python bool subclasses int, so True passes isinstance(val, int) unless explicitly excluded."
+    },
+    {
+      "stage": "check",
+      "question": "How does check_sandbox prevent path-traversal attacks like ../../etc/passwd?",
+      "options": [
+        "It strips only leading slashes without resolving relative segments",
+        "It rejects absolute paths and verifies the resolved path stays inside workspace_root",
+        "It checks whether the filename ends with .md before opening it",
+        "It caches every previously requested file path in memory"
+      ],
+      "correct": 1,
+      "explanation": "Resolving the joined path and confirming workspace_root is an ancestor prevents escaping via '..' segments or symlinks."
+    },
+    {
+      "stage": "check",
+      "question": "Why should rate limiting run before expensive I/O or external tool execution?",
+      "options": [
+        "To shed excess burst traffic immediately before consuming downstream compute or I/O",
+        "Because failed schema checks count against the tool's output token quota",
+        "So valid calls are always blocked when the window resets",
+        "Because rate limits only apply after a tool returns an error"
+      ],
+      "correct": 0,
+      "explanation": "Enforcing rate limits early protects downstream resources from runaway agent retry loops."
+    },
+    {
+      "stage": "post",
+      "question": "What happens in a sliding-window rate limiter once elapsed time exceeds window_seconds?",
+      "options": [
+        "Old timestamps outside the window are pruned and new calls are admitted again",
+        "The tool remains permanently blocked until the server restarts",
+        "The rate limit doubles automatically for subsequent calls",
+        "All pending errors are rewritten as successful responses"
+      ],
+      "correct": 0,
+      "explanation": "Evicting timestamps older than window_seconds restores capacity naturally as time advances."
+    },
+    {
+      "stage": "post",
+      "question": "Why test both valid tool executions and expected error codes (INVALID_PARAMS, SANDBOX_VIOLATION, RATE_LIMITED) in MCP evals?",
+      "options": [
+        "To verify safety guards fail closed with accurate error codes while legitimate calls still succeed",
+        "Because MCP servers cannot return JSON objects on success",
+        "To disable schema validation in production deployments",
+        "So p95 latency always equals zero milliseconds"
+      ],
+      "correct": 0,
+      "explanation": "Testing both positive and negative paths ensures defenses block abuse accurately without breaking valid workflows."
+    }
+  ]
+}

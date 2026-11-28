@@ -7,9 +7,11 @@ import {
   Clock,
   Code2,
   Copy,
+  ExternalLink,
   FileCheck2,
   FolderGit2,
   Search,
+  Sparkles,
   Terminal,
 } from 'lucide-react';
 import type { CurriculumResponse, LessonSummary, PhaseSummary, RoadmapPhaseProgress } from '../types';
@@ -17,6 +19,8 @@ import type { CurriculumResponse, LessonSummary, PhaseSummary, RoadmapPhaseProgr
 interface CurriculumExplorerProps {
   curriculum: CurriculumResponse | null;
   roadmapPhases: RoadmapPhaseProgress[];
+  repoRoot: string | null;
+  isSnapshot: boolean;
 }
 
 const LANGUAGE_FILTERS = ['All', 'Python', 'TypeScript', 'Rust', 'Julia'] as const;
@@ -49,7 +53,23 @@ function buildLessonRunCommand(lesson: LessonSummary): string {
   return `cd ${dir}/code`;
 }
 
-export function CurriculumExplorer({ curriculum, roadmapPhases }: CurriculumExplorerProps) {
+function buildVsCodeUri(repoRoot: string | null, docPath: string, isSnapshot: boolean): string | null {
+  if (isSnapshot || !repoRoot || repoRoot === 'vercel-snapshot') {
+    return null;
+  }
+  const normalizedRoot = repoRoot.replace(/\\/g, '/').replace(/\/+$/, '');
+  const cleanDoc = docPath.replace(/^\/+/, '');
+  return normalizedRoot.startsWith('/')
+    ? `vscode://file${normalizedRoot}/${cleanDoc}`
+    : `vscode://file/${normalizedRoot}/${cleanDoc}`;
+}
+
+export function CurriculumExplorer({
+  curriculum,
+  roadmapPhases,
+  repoRoot,
+  isSnapshot,
+}: CurriculumExplorerProps) {
   const [query, setQuery] = useState('');
   const [language, setLanguage] = useState<(typeof LANGUAGE_FILTERS)[number]>('All');
   const [topic, setTopic] = useState<(typeof TOPIC_FILTERS)[number]>('All');
@@ -62,6 +82,13 @@ export function CurriculumExplorer({ curriculum, roadmapPhases }: CurriculumExpl
     setCopiedKey(key);
     window.setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 1500);
   };
+
+  const customLessonCount = useMemo(() => {
+    if (!curriculum) return 0;
+    return curriculum.phases
+      .filter((p) => p.source === 'custom-tracks')
+      .reduce((acc, p) => acc + p.lesson_count, 0);
+  }, [curriculum]);
 
   const roadmapByPhaseNum = useMemo(() => {
     const map = new Map<string, RoadmapPhaseProgress>();
@@ -136,7 +163,7 @@ export function CurriculumExplorer({ curriculum, roadmapPhases }: CurriculumExpl
             />
           </div>
 
-          {/* Language filters */}
+          {/* Language filters + Custom Track quick badge */}
           <div className="flex flex-wrap gap-1 rounded-lg border border-slate-800 bg-slate-950 p-1">
             {LANGUAGE_FILTERS.map((lang) => (
               <button
@@ -152,6 +179,21 @@ export function CurriculumExplorer({ curriculum, roadmapPhases }: CurriculumExpl
                 {lang}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setTopic((prev) => (prev === 'custom-tracks' ? 'All' : 'custom-tracks'));
+                setExpandedSlug('agent-eval-reliability');
+              }}
+              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                topic === 'custom-tracks'
+                  ? 'bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/40'
+                  : 'text-amber-300/80 hover:bg-amber-500/10 hover:text-amber-200'
+              }`}
+            >
+              <Sparkles className="h-3 w-3" />
+              <span>Custom ({customLessonCount})</span>
+            </button>
           </div>
 
           {/* Topic / type filters */}
@@ -265,6 +307,7 @@ export function CurriculumExplorer({ curriculum, roadmapPhases }: CurriculumExpl
                         const pathKey = `path:${lesson.doc_path}`;
                         const runKey = `run:${lesson.doc_path}`;
                         const runCmd = buildLessonRunCommand(lesson);
+                        const vscodeUri = buildVsCodeUri(repoRoot, lesson.doc_path, isSnapshot);
 
                         return (
                           <div
@@ -335,7 +378,26 @@ export function CurriculumExplorer({ curriculum, roadmapPhases }: CurriculumExpl
                                 <span className="text-[10px] text-slate-500">Prerequisites: None</span>
                               )}
 
-                              <div className="flex items-center gap-1.5">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                {vscodeUri ? (
+                                  <a
+                                    href={vscodeUri}
+                                    title={vscodeUri}
+                                    className="inline-flex items-center gap-1 rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300 transition hover:bg-emerald-500/20"
+                                  >
+                                    <ExternalLink className="h-2.5 w-2.5" />
+                                    <span>Open in VS Code</span>
+                                  </a>
+                                ) : (
+                                  <span
+                                    title="Available when running locally via make dashboard"
+                                    className="inline-flex cursor-not-allowed items-center gap-1 rounded border border-slate-800 bg-slate-950 px-2 py-0.5 text-[10px] text-slate-500 opacity-60"
+                                  >
+                                    <ExternalLink className="h-2.5 w-2.5" />
+                                    <span>Open in VS Code</span>
+                                  </span>
+                                )}
+
                                 <button
                                   type="button"
                                   onClick={() => handleCopy(pathKey, lesson.doc_path)}

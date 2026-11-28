@@ -196,7 +196,7 @@
     "in_progress": 0,
     "planned": 0
   },
-  "latest_run_id": "run_20261128T132630Z",
+  "latest_run_id": "run_20261128T161714Z",
   "project_stage_completions": [
     {
       "project_id": "agent-budget-planner",

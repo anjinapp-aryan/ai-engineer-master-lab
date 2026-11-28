@@ -1,0 +1,78 @@
+{
+  "lesson": "05-agentic-rag-evals",
+  "title": "Agentic RAG Evaluation Pipelines",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What three orthogonal dimensions make up the standard RAG evaluation triad?",
+      "options": [
+        "Context relevance, faithfulness to retrieved chunks, and answer correctness",
+        "Font size, HTTP status code, and database disk usage",
+        "Tokenization speed, batch size, and learning rate warmup",
+        "Git commit frequency, branch naming, and Dockerfile layer count"
+      ],
+      "correct": 0,
+      "explanation": "Evaluating retrieval (context relevance), grounding (faithfulness), and end accuracy (correctness) isolates whether errors arise in retrieval or generation."
+    },
+    {
+      "stage": "check",
+      "question": "What does a low faithfulness score indicate even when answer correctness appears high?",
+      "options": [
+        "The model answered from parametric memory or hallucinated claims unsupported by retrieved chunks",
+        "The retriever returned too many relevant documents for the query",
+        "The prompt contained fewer tokens than the completion",
+        "The vector index normalized embeddings with L2 distance"
+      ],
+      "correct": 0,
+      "explanation": "Low faithfulness means the answer includes terms or claims absent from the retrieved evidence, signaling ungrounded generation."
+    },
+    {
+      "stage": "check",
+      "question": "What does low context_relevance tell an engineer trying to debug a failing RAG pipeline?",
+      "options": [
+        "The retrieval stage failed to fetch chunks covering the user's query terms",
+        "The LLM decoder temperature was set to zero",
+        "The frontend UI failed to proxy API requests",
+        "The JSON report writer omitted timestamps"
+      ],
+      "correct": 0,
+      "explanation": "Context relevance isolates retrieval quality before generation begins."
+    },
+    {
+      "stage": "check",
+      "question": "Why filter out stopwords before measuring content-term overlap in deterministic RAG scoring?",
+      "options": [
+        "Common words like 'the' and 'is' inflate overlap scores without measuring domain grounding",
+        "Stopwords cannot be encoded in UTF-8 JSON files",
+        "Stopwords double prompt token billing on LLM endpoints",
+        "Removing stopwords guarantees 100% semantic equivalence"
+      ],
+      "correct": 0,
+      "explanation": "Excluding high-frequency function words keeps overlap focused on substantive concepts and facts."
+    },
+    {
+      "stage": "post",
+      "question": "Why evaluate expected_facts individually in score_answer_correctness rather than exact full-sentence matching?",
+      "options": [
+        "Key-fact coverage verifies required concepts without penalizing benign phrasing differences",
+        "Exact string matching cannot be implemented in Python",
+        "Fact checklists automatically bypass context length limits",
+        "Expected facts replace the need for retrieved chunks"
+      ],
+      "correct": 0,
+      "explanation": "Checking atomic facts makes regression grading robust to harmless wording variations."
+    },
+    {
+      "stage": "post",
+      "question": "How can CI pipelines detect silent regressions after changing chunk size or reranking parameters?",
+      "options": [
+        "Track avg_context_relevance, avg_faithfulness, and p95 latency deltas across benchmark runs",
+        "Only measure total lines of code in the retriever module",
+        "Skip evaluation suites whenever retrieval latency decreases",
+        "Disable faithfulness checks on multi-chunk queries"
+      ],
+      "correct": 0,
+      "explanation": "Comparing triad scores alongside latency and token deltas catches quality drops caused by retrieval tuning."
+    }
+  ]
+}

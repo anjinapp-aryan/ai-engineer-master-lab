@@ -168,6 +168,8 @@ export function App() {
         <CurriculumExplorer
           curriculum={curriculum}
           roadmapPhases={progress?.roadmap_phases ?? []}
+          repoRoot={health?.repo_root ?? null}
+          isSnapshot={health?.status === 'snapshot'}
         />
       </main>
     </div>
