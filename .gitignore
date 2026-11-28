@@ -154,3 +154,17 @@ projects/*/solution/demo-output/
 
 site/landscape-data.js
 site/landscape-logos-*.bin
+
+# ─── Isolated fork workspace (custom-tracks / dashboard / learning-artifacts) ───
+learning-artifacts/
+dashboard/dist/
+dashboard/build/
+dashboard/.next/
+dashboard/.vite/
+dashboard/.cache/
+dashboard/.env*
+!dashboard/.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tsbuildinfo
