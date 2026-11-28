@@ -196,7 +196,7 @@ class ProgressResponse(BaseModel):
 class RunnerExecuteRequest(BaseModel):
     """Request payload for POST /api/v1/runner/execute."""
 
-    target: Literal["test", "test-strict", "benchmark"] = "test"
+    target: Literal["test", "test-strict", "benchmark", "sync"] = "test"
     suite: Literal["smoke", "baseline", "all"] = "baseline"
     dry_run: bool = False
 

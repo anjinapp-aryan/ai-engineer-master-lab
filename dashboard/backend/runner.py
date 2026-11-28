@@ -34,13 +34,22 @@ def _find_make_executable() -> str | None:
 
 
 def build_runner_command(req: RunnerExecuteRequest) -> list[str]:
-    """Build the command argv for the requested make target or Python fallback."""
+    """Build the command argv for the requested make target or Python/Bash fallback."""
     make_exe = _find_make_executable()
     if make_exe:
         cmd = [make_exe]
         if req.dry_run:
             cmd.append("-n")
-        cmd.extend([req.target, f"SUITE={req.suite}"])
+        cmd.append(req.target)
+        if req.target != "sync":
+            cmd.append(f"SUITE={req.suite}")
+        return cmd
+
+    if req.target == "sync":
+        bash_exe = "C:/Program Files/Git/bin/bash.exe" if os.name == "nt" else "bash"
+        cmd = [bash_exe, "./scripts/sync_upstream.sh"]
+        if req.dry_run:
+            cmd.append("--dry-run")
         return cmd
 
     mode_map = {"test": "test", "test-strict": "strict", "benchmark": "benchmark"}

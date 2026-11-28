@@ -1,4 +1,4 @@
-.PHONY: help test test-strict test-all sync benchmark
+.PHONY: help test test-strict test-all sync benchmark dashboard-backend dashboard-frontend dashboard
 
 ifeq ($(OS),Windows_NT)
 PYTHON := python
@@ -12,11 +12,14 @@ SUITE ?= baseline
 
 help:
 	@echo Available targets:
-	@echo   make test         - Run baseline audits and project suite via scripts/run_telemetry.py
-	@echo   make test-strict  - Run strict verification across all configured stages (no skips allowed)
-	@echo   make test-all     - Run full 79-project sweep (requires go, rustc, and POSIX on Linux/WSL)
-	@echo   make sync         - Sync local branch with upstream/main via scripts/sync_upstream.sh
-	@echo   make benchmark    - Run verification suite and write JSON telemetry to learning-artifacts/runs/
+	@echo   make test               - Run baseline audits and project suite via scripts/run_telemetry.py
+	@echo   make test-strict        - Run strict verification across all configured stages (no skips allowed)
+	@echo   make test-all           - Run full 79-project sweep (requires go, rustc, and POSIX on Linux/WSL)
+	@echo   make sync               - Sync local branch with upstream/main via scripts/sync_upstream.sh
+	@echo   make benchmark          - Run verification suite and write JSON telemetry to learning-artifacts/runs/
+	@echo   make dashboard-backend  - Start local FastAPI dashboard backend on port 8000
+	@echo   make dashboard-frontend - Start Vite React dashboard UI on port 5173
+	@echo   make dashboard          - Start both dashboard backend and frontend concurrently
 
 test:
 	$(PYTHON) scripts/run_telemetry.py --mode test --suite $(SUITE)
@@ -32,3 +35,12 @@ sync:
 
 benchmark:
 	$(PYTHON) scripts/run_telemetry.py --mode benchmark --suite $(SUITE)
+
+dashboard-backend:
+	$(PYTHON) -m uvicorn dashboard.backend.main:app --host 127.0.0.1 --port 8000
+
+dashboard-frontend:
+	npm --prefix dashboard/frontend run dev
+
+dashboard:
+	$(PYTHON) scripts/dev_dashboard.py

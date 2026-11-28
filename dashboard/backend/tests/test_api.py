@@ -27,6 +27,9 @@ class DashboardApiTests(unittest.TestCase):
         body = resp.json()
         self.assertEqual(body["status"], "ok")
         self.assertTrue(body["repo_root"])
+        self.assertIn("git_commit", body)
+        self.assertIn("git_branch", body)
+        self.assertIn("git_dirty", body)
 
     def test_curriculum_endpoint_indexes_upstream_phases(self) -> None:
         resp = self.client.get("/api/v1/curriculum")
@@ -143,6 +146,25 @@ class DashboardApiTests(unittest.TestCase):
         self.assertEqual(final_job["status"], "completed")
         self.assertEqual(final_job["exit_code"], 0)
         self.assertTrue(any("run_telemetry.py" in line for line in final_job["logs"]))
+
+    def test_runner_sync_dry_run_and_poll(self) -> None:
+        resp = self.client.post(
+            "/api/v1/runner/execute",
+            json={"target": "sync", "dry_run": True},
+        )
+        self.assertEqual(resp.status_code, 202)
+        job_id = resp.json()["job_id"]
+        final_job = None
+        for _ in range(30):
+            poll = self.client.get(f"/api/v1/runner/jobs/{job_id}")
+            final_job = poll.json()
+            if final_job["status"] in ("completed", "failed"):
+                break
+            time.sleep(0.1)
+        self.assertIsNotNone(final_job)
+        self.assertEqual(final_job["status"], "completed")
+        self.assertEqual(final_job["exit_code"], 0)
+        self.assertTrue(any("sync_upstream.sh" in line for line in final_job["logs"]))
 
     def test_runner_unknown_job_returns_404(self) -> None:
         resp = self.client.get("/api/v1/runner/jobs/nonexistent")

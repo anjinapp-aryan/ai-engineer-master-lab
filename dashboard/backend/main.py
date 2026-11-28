@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Literal
+import subprocess
+from typing import Any, Literal
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
@@ -40,10 +41,31 @@ app.add_middleware(
 runner_manager = RunnerManager(repo_root=REPO_ROOT)
 
 
+def _git_health_info() -> dict[str, Any]:
+    def _git(*args: str) -> str:
+        proc = subprocess.run(
+            ["git", *args],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        return proc.stdout.strip() if proc.returncode == 0 else ""
+
+    commit = _git("rev-parse", "--short", "HEAD")
+    branch = _git("rev-parse", "--abbrev-ref", "HEAD")
+    dirty = bool(_git("status", "--porcelain"))
+    return {
+        "git_commit": commit or None,
+        "git_branch": branch or None,
+        "git_dirty": dirty,
+    }
+
+
 @app.get("/health")
-def health() -> dict[str, str]:
-    """Service liveness endpoint."""
-    return {"status": "ok", "repo_root": str(REPO_ROOT)}
+def health() -> dict[str, Any]:
+    """Service liveness endpoint with repository git metadata."""
+    return {"status": "ok", "repo_root": str(REPO_ROOT), **_git_health_info()}
 
 
 @app.get("/api/v1/curriculum", response_model=CurriculumResponse)
